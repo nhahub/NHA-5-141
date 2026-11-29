@@ -1,0 +1,30 @@
+{
+  "audit": "audit_class_balance",
+  "dataset_version": "0.3.0",
+  "status": "PASS",
+  "checked_at_utc": "2026-11-24T12:14:17.458448+00:00",
+  "checks": {
+    "balanced_subset_2100_rows": true,
+    "five_classes_equal_420": true,
+    "balanced_ids_unique": true,
+    "balanced_train_only": true,
+    "balanced_subset_no_validation_or_test": true,
+    "master_unchanged": true
+  },
+  "details": {
+    "balanced_distribution": {
+      "correct": 420,
+      "incorrect": 420,
+      "insufficient_evidence": 420,
+      "off_topic": 420,
+      "partially_correct": 420
+    },
+    "original_train_distribution": {
+      "incorrect": 1680,
+      "partially_correct": 1680,
+      "insufficient_evidence": 420,
+      "correct": 420,
+      "off_topic": 420
+    }
+  }
+}

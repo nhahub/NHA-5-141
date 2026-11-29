@@ -1,0 +1,1471 @@
+{
+  "status": "PASS",
+  "task": "misconception_open_set_confidence_abstention",
+  "created_at_local": "2026-11-17T21:38:56.870586+02:00",
+  "output_dir": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\misconception_open_set_abstention_v0_3_0_20261117_213856",
+  "model_path": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\baseline_v0_3_0_20261117_171517\\misconception_baseline.joblib",
+  "model_summary": {
+    "task": "twelve_class_primary_misconception_diagnosis",
+    "model_name": "logistic_regression",
+    "input_variant": "answer_only",
+    "training_rows": 2520,
+    "classes": [
+      "GD_M01_HIGH_LR_ALWAYS_BETTER",
+      "GD_M02_GRADIENT_DIRECTION_CONFUSION",
+      "GD_M03_LR_EPOCHS_CONFUSION",
+      "OG_M01_TRAIN_SCORE_GUARANTEES_GENERALIZATION",
+      "OG_M02_COMPLEXITY_ALWAYS_BETTER",
+      "OG_M03_OVERFIT_UNDERFIT_REVERSED",
+      "RC_M01_TARGET_TYPE_REVERSAL",
+      "RC_M02_LOGISTIC_NAME_CONFUSION",
+      "RC_M03_FIXED_THRESHOLD_ALWAYS_OPTIMAL",
+      "TV_M01_VALIDATION_FITS_WEIGHTS",
+      "TV_M02_TEST_SET_TUNING",
+      "TV_M03_SPLITS_INTERCHANGEABLE"
+    ],
+    "runtime_scikit_learn": "1.9.1"
+  },
+  "evaluation_design": {
+    "validation_includes_known_and_unclassified": true,
+    "test_includes_known_and_unclassified": true,
+    "known_status": "diagnosed_single",
+    "unknown_status": "unclassified_error",
+    "training_used_only_diagnosed_train_rows": true,
+    "threshold_selection_split": "validation",
+    "test_used_for_threshold_selection": false,
+    "threshold_score": "maximum row-normalized raw predict_proba across the 12 taxonomy classes",
+    "raw_scores_are_independently_calibrated": false,
+    "threshold_selection_objective": "maximize exact known-diagnosis coverage subject to all configured precision, unknown-rejection, known-accuracy, and minimum-coverage constraints",
+    "constraints": {
+      "minimum_diagnosis_precision": 0.98,
+      "minimum_unclassified_rejection_recall": 0.95,
+      "minimum_known_selective_accuracy": 0.98,
+      "minimum_known_exact_diagnosis_coverage": 0.8
+    }
+  },
+  "selected_threshold": 0.6508670808898135,
+  "selected_validation_operating_point": {
+    "threshold": 0.6508670808898135,
+    "accepted_rows": 547,
+    "abstained_rows": 173,
+    "accepted_correct_known": 538,
+    "accepted_wrong_known": 0,
+    "false_specific_diagnoses_on_unclassified": 9,
+    "diagnosis_precision_all_accepted": 0.9835466179159049,
+    "known_selective_accuracy": 1.0,
+    "known_exact_diagnosis_coverage": 0.9962962962962963,
+    "unclassified_error_rejection_recall": 0.95,
+    "false_specific_diagnosis_rate_on_unclassified": 0.05,
+    "meets_all_constraints": true
+  },
+  "validation_no_threshold_metrics": {
+    "split": "validation_no_threshold",
+    "threshold_applied": false,
+    "threshold": null,
+    "rows": 720,
+    "diagnosed_single_rows": 540,
+    "unclassified_error_rows": 180,
+    "accepted_specific_diagnoses": 720,
+    "abstained_rows": 0,
+    "overall_diagnosis_coverage": 1.0,
+    "accepted_diagnosis_precision_all_rows": 0.75,
+    "known_rows_accepted": 540,
+    "known_rows_correctly_diagnosed": 540,
+    "known_class_acceptance_rate": 1.0,
+    "known_exact_diagnosis_coverage": 1.0,
+    "known_selective_accuracy": 1.0,
+    "known_wrong_taxonomy_diagnoses": 0,
+    "unknown_rows_rejected": 0,
+    "unclassified_error_rejection_recall": 0.0,
+    "false_specific_diagnoses_on_unclassified": 180,
+    "false_specific_diagnosis_rate_on_unclassified": 1.0,
+    "taxonomy_13_class_accuracy": 0.75,
+    "taxonomy_13_class_macro_f1": 0.7954039521654439,
+    "taxonomy_13_class_balanced_accuracy": 0.9230769230769231,
+    "classification_report_13_classes": {
+      "GD_M01_HIGH_LR_ALWAYS_BETTER": {
+        "precision": 0.9375,
+        "recall": 1.0,
+        "f1-score": 0.967741935483871,
+        "support": 45.0
+      },
+      "GD_M02_GRADIENT_DIRECTION_CONFUSION": {
+        "precision": 0.7377049180327869,
+        "recall": 1.0,
+        "f1-score": 0.8490566037735849,
+        "support": 45.0
+      },
+      "GD_M03_LR_EPOCHS_CONFUSION": {
+        "precision": 0.6617647058823529,
+        "recall": 1.0,
+        "f1-score": 0.7964601769911505,
+        "support": 45.0
+      },
+      "OG_M01_TRAIN_SCORE_GUARANTEES_GENERALIZATION": {
+        "precision": 0.6338028169014085,
+        "recall": 1.0,
+        "f1-score": 0.7758620689655172,
+        "support": 45.0
+      },
+      "OG_M02_COMPLEXITY_ALWAYS_BETTER": {
+        "precision": 0.8035714285714286,
+        "recall": 1.0,
+        "f1-score": 0.8910891089108911,
+        "support": 45.0
+      },
+      "OG_M03_OVERFIT_UNDERFIT_REVERSED": {
+        "precision": 0.9782608695652174,
+        "recall": 1.0,
+        "f1-score": 0.989010989010989,
+        "support": 45.0
+      },
+      "RC_M01_TARGET_TYPE_REVERSAL": {
+        "precision": 0.703125,
+        "recall": 1.0,
+        "f1-score": 0.8256880733944955,
+        "support": 45.0
+      },
+      "RC_M02_LOGISTIC_NAME_CONFUSION": {
+        "precision": 0.7142857142857143,
+        "recall": 1.0,
+        "f1-score": 0.8333333333333334,
+        "support": 45.0
+      },
+      "RC_M03_FIXED_THRESHOLD_ALWAYS_OPTIMAL": {
+        "precision": 0.8490566037735849,
+        "recall": 1.0,
+        "f1-score": 0.9183673469387755,
+        "support": 45.0
+      },
+      "TV_M01_VALIDATION_FITS_WEIGHTS": {
+        "precision": 0.6818181818181818,
+        "recall": 1.0,
+        "f1-score": 0.8108108108108109,
+        "support": 45.0
+      },
+      "TV_M02_TEST_SET_TUNING": {
+        "precision": 0.703125,
+        "recall": 1.0,
+        "f1-score": 0.8256880733944955,
+        "support": 45.0
+      },
+      "TV_M03_SPLITS_INTERCHANGEABLE": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1-score": 0.8571428571428571,
+        "support": 45.0
+      },
+      "unclassified_error": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 180.0
+      },
+      "accuracy": 0.75,
+      "macro avg": {
+        "precision": 0.7041550183715904,
+        "recall": 0.9230769230769231,
+        "f1-score": 0.7954039521654439,
+        "support": 720.0
+      },
+      "weighted avg": {
+        "precision": 0.5721259524269172,
+        "recall": 0.75,
+        "f1-score": 0.6462657111344232,
+        "support": 720.0
+      }
+    },
+    "confusion_matrix_labels": [
+      "GD_M01_HIGH_LR_ALWAYS_BETTER",
+      "GD_M02_GRADIENT_DIRECTION_CONFUSION",
+      "GD_M03_LR_EPOCHS_CONFUSION",
+      "OG_M01_TRAIN_SCORE_GUARANTEES_GENERALIZATION",
+      "OG_M02_COMPLEXITY_ALWAYS_BETTER",
+      "OG_M03_OVERFIT_UNDERFIT_REVERSED",
+      "RC_M01_TARGET_TYPE_REVERSAL",
+      "RC_M02_LOGISTIC_NAME_CONFUSION",
+      "RC_M03_FIXED_THRESHOLD_ALWAYS_OPTIMAL",
+      "TV_M01_VALIDATION_FITS_WEIGHTS",
+      "TV_M02_TEST_SET_TUNING",
+      "TV_M03_SPLITS_INTERCHANGEABLE",
+      "unclassified_error"
+    ],
+    "confusion_matrix_13_classes": [
+      [
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0
+      ],
+      [
+        3,
+        16,
+        23,
+        26,
+        11,
+        1,
+        19,
+        18,
+        8,
+        21,
+        19,
+        15,
+        0
+      ]
+    ],
+    "note": "Scores are raw predict_proba maxima, not independently calibrated correctness probabilities."
+  },
+  "test_no_threshold_metrics_exploratory": {
+    "split": "test_unseen_questions_no_threshold_exploratory",
+    "threshold_applied": false,
+    "threshold": null,
+    "rows": 720,
+    "diagnosed_single_rows": 540,
+    "unclassified_error_rows": 180,
+    "accepted_specific_diagnoses": 720,
+    "abstained_rows": 0,
+    "overall_diagnosis_coverage": 1.0,
+    "accepted_diagnosis_precision_all_rows": 0.75,
+    "known_rows_accepted": 540,
+    "known_rows_correctly_diagnosed": 540,
+    "known_class_acceptance_rate": 1.0,
+    "known_exact_diagnosis_coverage": 1.0,
+    "known_selective_accuracy": 1.0,
+    "known_wrong_taxonomy_diagnoses": 0,
+    "unknown_rows_rejected": 0,
+    "unclassified_error_rejection_recall": 0.0,
+    "false_specific_diagnoses_on_unclassified": 180,
+    "false_specific_diagnosis_rate_on_unclassified": 1.0,
+    "taxonomy_13_class_accuracy": 0.75,
+    "taxonomy_13_class_macro_f1": 0.7975841189158358,
+    "taxonomy_13_class_balanced_accuracy": 0.9230769230769231,
+    "classification_report_13_classes": {
+      "GD_M01_HIGH_LR_ALWAYS_BETTER": {
+        "precision": 0.8181818181818182,
+        "recall": 1.0,
+        "f1-score": 0.9,
+        "support": 45.0
+      },
+      "GD_M02_GRADIENT_DIRECTION_CONFUSION": {
+        "precision": 0.7627118644067796,
+        "recall": 1.0,
+        "f1-score": 0.8653846153846154,
+        "support": 45.0
+      },
+      "GD_M03_LR_EPOCHS_CONFUSION": {
+        "precision": 0.7258064516129032,
+        "recall": 1.0,
+        "f1-score": 0.8411214953271028,
+        "support": 45.0
+      },
+      "OG_M01_TRAIN_SCORE_GUARANTEES_GENERALIZATION": {
+        "precision": 0.6923076923076923,
+        "recall": 1.0,
+        "f1-score": 0.8181818181818182,
+        "support": 45.0
+      },
+      "OG_M02_COMPLEXITY_ALWAYS_BETTER": {
+        "precision": 0.7627118644067796,
+        "recall": 1.0,
+        "f1-score": 0.8653846153846154,
+        "support": 45.0
+      },
+      "OG_M03_OVERFIT_UNDERFIT_REVERSED": {
+        "precision": 0.8035714285714286,
+        "recall": 1.0,
+        "f1-score": 0.8910891089108911,
+        "support": 45.0
+      },
+      "RC_M01_TARGET_TYPE_REVERSAL": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "RC_M02_LOGISTIC_NAME_CONFUSION": {
+        "precision": 0.7758620689655172,
+        "recall": 1.0,
+        "f1-score": 0.8737864077669902,
+        "support": 45.0
+      },
+      "RC_M03_FIXED_THRESHOLD_ALWAYS_OPTIMAL": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1-score": 0.75,
+        "support": 45.0
+      },
+      "TV_M01_VALIDATION_FITS_WEIGHTS": {
+        "precision": 0.9574468085106383,
+        "recall": 1.0,
+        "f1-score": 0.9782608695652174,
+        "support": 45.0
+      },
+      "TV_M02_TEST_SET_TUNING": {
+        "precision": 0.7627118644067796,
+        "recall": 1.0,
+        "f1-score": 0.8653846153846154,
+        "support": 45.0
+      },
+      "TV_M03_SPLITS_INTERCHANGEABLE": {
+        "precision": 0.5625,
+        "recall": 1.0,
+        "f1-score": 0.72,
+        "support": 45.0
+      },
+      "unclassified_error": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 180.0
+      },
+      "accuracy": 0.75,
+      "macro avg": {
+        "precision": 0.7095239893361798,
+        "recall": 0.9230769230769231,
+        "f1-score": 0.7975841189158358,
+        "support": 720.0
+      },
+      "weighted avg": {
+        "precision": 0.5764882413356461,
+        "recall": 0.75,
+        "f1-score": 0.6480370966191166,
+        "support": 720.0
+      }
+    },
+    "confusion_matrix_labels": [
+      "GD_M01_HIGH_LR_ALWAYS_BETTER",
+      "GD_M02_GRADIENT_DIRECTION_CONFUSION",
+      "GD_M03_LR_EPOCHS_CONFUSION",
+      "OG_M01_TRAIN_SCORE_GUARANTEES_GENERALIZATION",
+      "OG_M02_COMPLEXITY_ALWAYS_BETTER",
+      "OG_M03_OVERFIT_UNDERFIT_REVERSED",
+      "RC_M01_TARGET_TYPE_REVERSAL",
+      "RC_M02_LOGISTIC_NAME_CONFUSION",
+      "RC_M03_FIXED_THRESHOLD_ALWAYS_OPTIMAL",
+      "TV_M01_VALIDATION_FITS_WEIGHTS",
+      "TV_M02_TEST_SET_TUNING",
+      "TV_M03_SPLITS_INTERCHANGEABLE",
+      "unclassified_error"
+    ],
+    "confusion_matrix_13_classes": [
+      [
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0
+      ],
+      [
+        10,
+        14,
+        17,
+        20,
+        14,
+        11,
+        0,
+        13,
+        30,
+        2,
+        14,
+        35,
+        0
+      ]
+    ],
+    "note": "Scores are raw predict_proba maxima, not independently calibrated correctness probabilities."
+  },
+  "validation_selected_threshold_metrics": {
+    "split": "validation_selected_threshold",
+    "threshold_applied": true,
+    "threshold": 0.6508670808898135,
+    "rows": 720,
+    "diagnosed_single_rows": 540,
+    "unclassified_error_rows": 180,
+    "accepted_specific_diagnoses": 547,
+    "abstained_rows": 173,
+    "overall_diagnosis_coverage": 0.7597222222222222,
+    "accepted_diagnosis_precision_all_rows": 0.9835466179159049,
+    "known_rows_accepted": 538,
+    "known_rows_correctly_diagnosed": 538,
+    "known_class_acceptance_rate": 0.9962962962962963,
+    "known_exact_diagnosis_coverage": 0.9962962962962963,
+    "known_selective_accuracy": 1.0,
+    "known_wrong_taxonomy_diagnoses": 0,
+    "unknown_rows_rejected": 171,
+    "unclassified_error_rejection_recall": 0.95,
+    "false_specific_diagnoses_on_unclassified": 9,
+    "false_specific_diagnosis_rate_on_unclassified": 0.05,
+    "taxonomy_13_class_accuracy": 0.9847222222222223,
+    "taxonomy_13_class_macro_f1": 0.9884142345472064,
+    "taxonomy_13_class_balanced_accuracy": 0.9927350427350426,
+    "classification_report_13_classes": {
+      "GD_M01_HIGH_LR_ALWAYS_BETTER": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "GD_M02_GRADIENT_DIRECTION_CONFUSION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "GD_M03_LR_EPOCHS_CONFUSION": {
+        "precision": 0.9782608695652174,
+        "recall": 1.0,
+        "f1-score": 0.989010989010989,
+        "support": 45.0
+      },
+      "OG_M01_TRAIN_SCORE_GUARANTEES_GENERALIZATION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "OG_M02_COMPLEXITY_ALWAYS_BETTER": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "OG_M03_OVERFIT_UNDERFIT_REVERSED": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "RC_M01_TARGET_TYPE_REVERSAL": {
+        "precision": 0.9375,
+        "recall": 1.0,
+        "f1-score": 0.967741935483871,
+        "support": 45.0
+      },
+      "RC_M02_LOGISTIC_NAME_CONFUSION": {
+        "precision": 0.9148936170212766,
+        "recall": 0.9555555555555556,
+        "f1-score": 0.9347826086956522,
+        "support": 45.0
+      },
+      "RC_M03_FIXED_THRESHOLD_ALWAYS_OPTIMAL": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "TV_M01_VALIDATION_FITS_WEIGHTS": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "TV_M02_TEST_SET_TUNING": {
+        "precision": 0.9782608695652174,
+        "recall": 1.0,
+        "f1-score": 0.989010989010989,
+        "support": 45.0
+      },
+      "TV_M03_SPLITS_INTERCHANGEABLE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "unclassified_error": {
+        "precision": 0.9884393063583815,
+        "recall": 0.95,
+        "f1-score": 0.9688385269121813,
+        "support": 180.0
+      },
+      "accuracy": 0.9847222222222223,
+      "macro avg": {
+        "precision": 0.9844118971161608,
+        "recall": 0.9927350427350426,
+        "f1-score": 0.9884142345472064,
+        "support": 720.0
+      },
+      "weighted avg": {
+        "precision": 0.9851670363490772,
+        "recall": 0.9847222222222223,
+        "f1-score": 0.9847437893656392,
+        "support": 720.0
+      }
+    },
+    "confusion_matrix_labels": [
+      "GD_M01_HIGH_LR_ALWAYS_BETTER",
+      "GD_M02_GRADIENT_DIRECTION_CONFUSION",
+      "GD_M03_LR_EPOCHS_CONFUSION",
+      "OG_M01_TRAIN_SCORE_GUARANTEES_GENERALIZATION",
+      "OG_M02_COMPLEXITY_ALWAYS_BETTER",
+      "OG_M03_OVERFIT_UNDERFIT_REVERSED",
+      "RC_M01_TARGET_TYPE_REVERSAL",
+      "RC_M02_LOGISTIC_NAME_CONFUSION",
+      "RC_M03_FIXED_THRESHOLD_ALWAYS_OPTIMAL",
+      "TV_M01_VALIDATION_FITS_WEIGHTS",
+      "TV_M02_TEST_SET_TUNING",
+      "TV_M03_SPLITS_INTERCHANGEABLE",
+      "unclassified_error"
+    ],
+    "confusion_matrix_13_classes": [
+      [
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        43,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        3,
+        4,
+        0,
+        0,
+        1,
+        0,
+        171
+      ]
+    ],
+    "note": "Scores are raw predict_proba maxima, not independently calibrated correctness probabilities."
+  },
+  "test_selected_threshold_metrics_exploratory": {
+    "split": "test_unseen_questions_exploratory",
+    "threshold_applied": true,
+    "threshold": 0.6508670808898135,
+    "rows": 720,
+    "diagnosed_single_rows": 540,
+    "unclassified_error_rows": 180,
+    "accepted_specific_diagnoses": 544,
+    "abstained_rows": 176,
+    "overall_diagnosis_coverage": 0.7555555555555555,
+    "accepted_diagnosis_precision_all_rows": 0.9852941176470589,
+    "known_rows_accepted": 536,
+    "known_rows_correctly_diagnosed": 536,
+    "known_class_acceptance_rate": 0.9925925925925926,
+    "known_exact_diagnosis_coverage": 0.9925925925925926,
+    "known_selective_accuracy": 1.0,
+    "known_wrong_taxonomy_diagnoses": 0,
+    "unknown_rows_rejected": 172,
+    "unclassified_error_rejection_recall": 0.9555555555555556,
+    "false_specific_diagnoses_on_unclassified": 8,
+    "false_specific_diagnosis_rate_on_unclassified": 0.044444444444444446,
+    "taxonomy_13_class_accuracy": 0.9833333333333333,
+    "taxonomy_13_class_macro_f1": 0.9874365456224166,
+    "taxonomy_13_class_balanced_accuracy": 0.9897435897435898,
+    "classification_report_13_classes": {
+      "GD_M01_HIGH_LR_ALWAYS_BETTER": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "GD_M02_GRADIENT_DIRECTION_CONFUSION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "GD_M03_LR_EPOCHS_CONFUSION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "OG_M01_TRAIN_SCORE_GUARANTEES_GENERALIZATION": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "OG_M02_COMPLEXITY_ALWAYS_BETTER": {
+        "precision": 1.0,
+        "recall": 0.9777777777777777,
+        "f1-score": 0.9887640449438202,
+        "support": 45.0
+      },
+      "OG_M03_OVERFIT_UNDERFIT_REVERSED": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "RC_M01_TARGET_TYPE_REVERSAL": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "RC_M02_LOGISTIC_NAME_CONFUSION": {
+        "precision": 0.9772727272727273,
+        "recall": 0.9555555555555556,
+        "f1-score": 0.9662921348314607,
+        "support": 45.0
+      },
+      "RC_M03_FIXED_THRESHOLD_ALWAYS_OPTIMAL": {
+        "precision": 0.88,
+        "recall": 0.9777777777777777,
+        "f1-score": 0.9263157894736842,
+        "support": 45.0
+      },
+      "TV_M01_VALIDATION_FITS_WEIGHTS": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "TV_M02_TEST_SET_TUNING": {
+        "precision": 0.9782608695652174,
+        "recall": 1.0,
+        "f1-score": 0.989010989010989,
+        "support": 45.0
+      },
+      "TV_M03_SPLITS_INTERCHANGEABLE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 45.0
+      },
+      "unclassified_error": {
+        "precision": 0.9772727272727273,
+        "recall": 0.9555555555555556,
+        "f1-score": 0.9662921348314607,
+        "support": 180.0
+      },
+      "accuracy": 0.9833333333333333,
+      "macro avg": {
+        "precision": 0.9856004864700516,
+        "recall": 0.9897435897435898,
+        "f1-score": 0.9874365456224166,
+        "support": 720.0
+      },
+      "weighted avg": {
+        "precision": 0.9840390316205533,
+        "recall": 0.9833333333333333,
+        "f1-score": 0.9834719685991122,
+        "support": 720.0
+      }
+    },
+    "confusion_matrix_labels": [
+      "GD_M01_HIGH_LR_ALWAYS_BETTER",
+      "GD_M02_GRADIENT_DIRECTION_CONFUSION",
+      "GD_M03_LR_EPOCHS_CONFUSION",
+      "OG_M01_TRAIN_SCORE_GUARANTEES_GENERALIZATION",
+      "OG_M02_COMPLEXITY_ALWAYS_BETTER",
+      "OG_M03_OVERFIT_UNDERFIT_REVERSED",
+      "RC_M01_TARGET_TYPE_REVERSAL",
+      "RC_M02_LOGISTIC_NAME_CONFUSION",
+      "RC_M03_FIXED_THRESHOLD_ALWAYS_OPTIMAL",
+      "TV_M01_VALIDATION_FITS_WEIGHTS",
+      "TV_M02_TEST_SET_TUNING",
+      "TV_M03_SPLITS_INTERCHANGEABLE",
+      "unclassified_error"
+    ],
+    "confusion_matrix_13_classes": [
+      [
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        44,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        43,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        44,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        6,
+        0,
+        1,
+        0,
+        172
+      ]
+    ],
+    "note": "Scores are raw predict_proba maxima, not independently calibrated correctness probabilities."
+  },
+  "probability_row_normalization": {
+    "applied": true,
+    "method": "divide each predict_proba row by its positive sum; preserves argmax and score ranking",
+    "validation_raw_row_sum_diagnostics": {
+      "minimum_raw_row_sum": 0.999999733408913,
+      "maximum_raw_row_sum": 1.0000002546003088,
+      "maximum_absolute_raw_row_sum_deviation": 2.665910869836807e-07
+    },
+    "test_raw_row_sum_diagnostics": {
+      "minimum_raw_row_sum": 0.9999997430713847,
+      "maximum_raw_row_sum": 1.0000002519227564,
+      "maximum_absolute_raw_row_sum_deviation": 2.5692861527204514e-07
+    }
+  },
+  "dataset_summary": {
+    "diagnosis_rows": 4800,
+    "split_counts": {
+      "train": 3360,
+      "validation": 720,
+      "test_unseen_questions": 720
+    },
+    "status_distribution": {
+      "diagnosed_single": 3600,
+      "unclassified_error": 1200
+    },
+    "status_by_split": {
+      "train": {
+        "diagnosed_single": 2520,
+        "unclassified_error": 840
+      },
+      "validation": {
+        "diagnosed_single": 540,
+        "unclassified_error": 180
+      },
+      "test_unseen_questions": {
+        "diagnosed_single": 540,
+        "unclassified_error": 180
+      }
+    },
+    "correctness_distribution": {
+      "incorrect": 2400,
+      "partially_correct": 2400
+    },
+    "response_origin_distribution": {
+      "synthetic_procedural": 6600
+    },
+    "source_review_status_distribution": {
+      "pending_human_review": 6600
+    },
+    "misconception_training_rows_all_splits": 3600,
+    "misconception_training_split_counts": {
+      "train": 2520,
+      "validation": 540,
+      "test_unseen_questions": 540
+    },
+    "prepared_ids_match_all_diagnosed_single_ids": true,
+    "response_ids_disjoint_across_splits": true,
+    "question_ids_disjoint_across_splits": true,
+    "taxonomy_concept_alignment": true
+  },
+  "project_review_assumption": {
+    "user_directed_assumption_recorded": true,
+    "source_review_status_preserved": {
+      "pending_human_review": 6600
+    }
+  },
+  "source_integrity": {
+    "source_hashes_unchanged": true,
+    "source_data_changed": false,
+    "model_artifact_changed": false,
+    "deployment_artifact_saved": false
+  },
+  "outputs": {
+    "threshold_sweep": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\misconception_open_set_abstention_v0_3_0_20261117_213856\\validation_open_set_threshold_sweep.csv",
+    "validation_scores_no_threshold": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\misconception_open_set_abstention_v0_3_0_20261117_213856\\validation_scores_no_threshold.csv",
+    "test_scores_no_threshold_exploratory": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\misconception_open_set_abstention_v0_3_0_20261117_213856\\test_scores_no_threshold_exploratory.csv",
+    "validation_predictions_with_threshold": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\misconception_open_set_abstention_v0_3_0_20261117_213856\\validation_predictions_with_threshold.csv",
+    "test_predictions_with_threshold_exploratory": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\misconception_open_set_abstention_v0_3_0_20261117_213856\\test_predictions_with_threshold_exploratory.csv"
+  },
+  "limitations": [
+    "This is a synthetic-procedural prototype evaluation; it does not establish performance on real student responses.",
+    "Raw LogisticRegression predict_proba maxima are ranking scores, not independently calibrated probabilities of a correct diagnosis.",
+    "The existing unseen-question test split has been inspected previously; test metrics are exploratory, not a fresh blind final result.",
+    "The configured precision, rejection-recall, and coverage constraints are engineering operating requirements, not validated clinical/educational standards.",
+    "If no validation threshold meets all constraints, no threshold is selected or exported; the threshold sweep is provided for review."
+  ]
+}

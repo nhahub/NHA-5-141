@@ -1,0 +1,13 @@
+{
+  "audit": "question_label_coverage",
+  "dataset_version": "0.3.0",
+  "status": "PASS",
+  "checked_at_utc": "2026-11-17T14:38:35.294867+00:00",
+  "checks": {
+    "all_160_questions_have_all_3_concept_specific_primary_labels": true,
+    "questions_checked": 160
+  },
+  "details": {
+    "failed_questions": []
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "dataset_version": "0.3.0",
+  "feature": "answer_word_count_only",
+  "target": "correctness_label",
+  "evaluation": "train split fit; unseen-question test split evaluation; single numeric feature",
+  "overall": {
+    "accuracy": 0.3484848484848485,
+    "macro_f1": 0.15803772507058347,
+    "majority_baseline": 0.3656565656565657,
+    "max_allowed_accuracy": 0.41565656565656567,
+    "train_rows": 4620,
+    "test_rows": 990
+  },
+  "word_count_by_class": {
+    "correct": {
+      "min": 63,
+      "median": 76.0,
+      "mean": 76.58,
+      "std": 5.36,
+      "max": 91
+    },
+    "incorrect": {
+      "min": 48,
+      "median": 84.0,
+      "mean": 78.33,
+      "std": 13.52,
+      "max": 100
+    },
+    "insufficient_evidence": {
+      "min": 64,
+      "median": 77.0,
+      "mean": 76.62,
+      "std": 4.09,
+      "max": 92
+    },
+    "off_topic": {
+      "min": 65,
+      "median": 74.0,
+      "mean": 73.94,
+      "std": 3.12,
+      "max": 82
+    },
+    "partially_correct": {
+      "min": 48,
+      "median": 85.0,
+      "mean": 80.13,
+      "std": 14.43,
+      "max": 106
+    }
+  },
+  "labels": [
+    "correct",
+    "partially_correct",
+    "incorrect",
+    "insufficient_evidence",
+    "off_topic"
+  ],
+  "confusion_matrix": [
+    [
+      0,
+      30,
+      60,
+      0,
+      0
+    ],
+    [
+      0,
+      241,
+      117,
+      0,
+      0
+    ],
+    [
+      0,
+      258,
+      104,
+      0,
+      0
+    ],
+    [
+      0,
+      20,
+      70,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      89,
+      0,
+      0
+    ]
+  ],
+  "per_class": {
+    "correct": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 90.0
+    },
+    "partially_correct": {
+      "precision": 0.4381818181818182,
+      "recall": 0.6731843575418994,
+      "f1-score": 0.5308370044052864,
+      "support": 358.0
+    },
+    "incorrect": {
+      "precision": 0.23636363636363636,
+      "recall": 0.287292817679558,
+      "f1-score": 0.2593516209476309,
+      "support": 362.0
+    },
+    "insufficient_evidence": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 90.0
+    },
+    "off_topic": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 90.0
+    },
+    "accuracy": 0.3484848484848485,
+    "macro avg": {
+      "precision": 0.13490909090909092,
+      "recall": 0.19209543504429147,
+      "f1-score": 0.15803772507058347,
+      "support": 990.0
+    },
+    "weighted avg": {
+      "precision": 0.24488154269972454,
+      "recall": 0.3484848484848485,
+      "f1-score": 0.28679286299003526,
+      "support": 990.0
+    }
+  },
+  "suspicious_length_shortcut_signal": false,
+  "interpretation": "A one-feature length baseline is a shortcut diagnostic only; it does not measure semantic understanding."
+}

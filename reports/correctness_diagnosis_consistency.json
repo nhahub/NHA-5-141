@@ -1,0 +1,14 @@
+{
+  "audit": "audit_correctness_diagnosis_consistency",
+  "dataset_version": "0.3.0",
+  "status": "PASS",
+  "checked_at_utc": "2026-11-24T12:14:20.890858+00:00",
+  "checks": {
+    "all_6600_rows_semantically_consistent_with_label_status_rules": true,
+    "rows_checked": 6600
+  },
+  "details": {
+    "failures": 0,
+    "examples": []
+  }
+}

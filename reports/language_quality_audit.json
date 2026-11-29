@@ -1,0 +1,25 @@
+{
+  "audit": "audit_language_quality",
+  "dataset_version": "0.3.0",
+  "status": "PASS",
+  "checked_at_utc": "2026-11-24T12:14:35.797874+00:00",
+  "checks": {
+    "mechanical_language_checks_clear": true,
+    "required_text_fields_present": true,
+    "expected_key_points_json_valid": true
+  },
+  "details": {
+    "rows_checked": 6760,
+    "text_items_checked": 7720,
+    "json_arrays_checked": 160,
+    "fields_checked": {
+      "student_answer": 6600,
+      "question_text": 160,
+      "reference_answer": 160,
+      "expected_key_points": 800
+    },
+    "issues": 0,
+    "examples": [],
+    "scope": "Mechanical checks on student_answer, question_text, reference_answer, and individual expected_key_points; not a human grammar or pedagogical approval."
+  }
+}

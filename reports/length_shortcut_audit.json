@@ -1,0 +1,60 @@
+{
+  "audit": "audit_length_shortcut",
+  "dataset_version": "0.3.0",
+  "status": "PASS",
+  "checked_at_utc": "2026-11-24T12:14:39.109661+00:00",
+  "checks": {
+    "length_only_model_executed": true,
+    "trained_on_train_only": true,
+    "evaluated_on_unseen_question_test": true,
+    "accuracy_within_5_points_of_majority_baseline": true
+  },
+  "details": {
+    "overall": {
+      "accuracy": 0.3484848484848485,
+      "macro_f1": 0.15803772507058347,
+      "majority_baseline": 0.3656565656565657,
+      "max_allowed_accuracy": 0.41565656565656567,
+      "train_rows": 4620,
+      "test_rows": 990
+    },
+    "word_count_by_class": {
+      "correct": {
+        "min": 63,
+        "median": 76.0,
+        "mean": 76.58,
+        "std": 5.36,
+        "max": 91
+      },
+      "incorrect": {
+        "min": 48,
+        "median": 84.0,
+        "mean": 78.33,
+        "std": 13.52,
+        "max": 100
+      },
+      "insufficient_evidence": {
+        "min": 64,
+        "median": 77.0,
+        "mean": 76.62,
+        "std": 4.09,
+        "max": 92
+      },
+      "off_topic": {
+        "min": 65,
+        "median": 74.0,
+        "mean": 73.94,
+        "std": 3.12,
+        "max": 82
+      },
+      "partially_correct": {
+        "min": 48,
+        "median": 85.0,
+        "mean": 80.13,
+        "std": 14.43,
+        "max": 106
+      }
+    },
+    "suspicious_length_shortcut_signal": false
+  }
+}

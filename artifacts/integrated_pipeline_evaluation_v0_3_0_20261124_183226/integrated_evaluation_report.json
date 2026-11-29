@@ -1,0 +1,589 @@
+{
+  "status": "PASS",
+  "task": "read_only_integrated_adaptive_tutor_open_set_test_evaluation",
+  "created_at_local": "2026-11-24T18:32:26.973661+02:00",
+  "evaluation_scope": "existing_test_unseen_questions_split_only",
+  "test_set_status": "exploratory_reused_test_not_fresh_blind_final_test",
+  "runtime": {
+    "python": "3.11.9",
+    "scikit_learn": "1.9.1"
+  },
+  "input_artifacts": {
+    "correctness_bundle": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\baseline_v0_3_0_20261117_171517\\correctness_baseline.joblib",
+    "misconception_bundle": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\baseline_v0_3_0_20261117_171517\\misconception_baseline.joblib",
+    "diagnosis_gate_bundle": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\diagnosis_gate_candidate_v0_3_0_20261117_190356\\diagnosis_gate_candidate.joblib",
+    "misconception_open_set_threshold_report": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\misconception_open_set_abstention_v0_3_0_20261117_213856\\misconception_open_set_abstention_report.json"
+  },
+  "misconception_confidence_policy": {
+    "threshold": 0.6508670808898135,
+    "score": "maximum row-normalized raw predict_proba across 12 classes",
+    "selected_on": "validation split in the referenced open-set report",
+    "test_used_for_selection": false,
+    "probability_is_independently_calibrated": false,
+    "application_after_gate_only": true,
+    "application_summary": {
+      "gate_accepted_rows": 539,
+      "confidence_accepted_rows": 535,
+      "confidence_abstained_rows": 4
+    },
+    "threshold_source_report_selected_validation_operating_point": {
+      "threshold": 0.6508670808898135,
+      "accepted_rows": 547,
+      "abstained_rows": 173,
+      "accepted_correct_known": 538,
+      "accepted_wrong_known": 0,
+      "false_specific_diagnoses_on_unclassified": 9,
+      "diagnosis_precision_all_accepted": 0.9835466179159049,
+      "known_selective_accuracy": 1.0,
+      "known_exact_diagnosis_coverage": 0.9962962962962963,
+      "unclassified_error_rejection_recall": 0.95,
+      "false_specific_diagnosis_rate_on_unclassified": 0.05,
+      "meets_all_constraints": true
+    }
+  },
+  "dataset_summary": {
+    "master_total_rows": 6600,
+    "test_rows": 990,
+    "gate_test_rows": 720,
+    "diagnosed_single_test_rows": 540,
+    "unclassified_error_test_rows": 180,
+    "test_correctness_distribution": {
+      "incorrect": 362,
+      "partially_correct": 358,
+      "insufficient_evidence": 90,
+      "correct": 90,
+      "off_topic": 90
+    },
+    "test_gate_status_distribution": {
+      "diagnosed_single": 540,
+      "unclassified_error": 180
+    },
+    "source_review_status_distribution": {
+      "pending_human_review": 6600
+    },
+    "response_origin_distribution": {
+      "synthetic_procedural": 6600
+    }
+  },
+  "pipeline_status_distribution": {
+    "diagnosed": 535,
+    "abstained_by_diagnosis_gate": 181,
+    "abstained_insufficient_evidence": 90,
+    "no_misconception_for_correct_answer": 90,
+    "off_topic": 90,
+    "abstained_by_misconception_confidence": 4
+  },
+  "stage_metrics": {
+    "correctness_classifier_all_test_rows": {
+      "n": 990,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "weighted_f1": 1.0,
+      "balanced_accuracy": 1.0,
+      "classification_report": {
+        "correct": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 90.0
+        },
+        "partially_correct": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 358.0
+        },
+        "incorrect": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 362.0
+        },
+        "insufficient_evidence": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 90.0
+        },
+        "off_topic": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 90.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 990.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 990.0
+        }
+      },
+      "confusion_matrix_labels": [
+        "correct",
+        "partially_correct",
+        "incorrect",
+        "insufficient_evidence",
+        "off_topic"
+      ],
+      "confusion_matrix": [
+        [
+          90,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          358,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          362,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          90,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          90
+        ]
+      ]
+    },
+    "diagnosis_gate_standalone_on_true_eligible_rows": {
+      "n": 720,
+      "accuracy": 0.9986111111111111,
+      "macro_f1": 0.9981515664190963,
+      "weighted_f1": 0.9986123911798911,
+      "balanced_accuracy": 0.999074074074074,
+      "classification_report": {
+        "diagnosed_single": {
+          "precision": 1.0,
+          "recall": 0.9981481481481481,
+          "f1-score": 0.9990732159406858,
+          "support": 540.0
+        },
+        "unclassified_error": {
+          "precision": 0.994475138121547,
+          "recall": 1.0,
+          "f1-score": 0.997229916897507,
+          "support": 180.0
+        },
+        "accuracy": 0.9986111111111111,
+        "macro avg": {
+          "precision": 0.9972375690607735,
+          "recall": 0.999074074074074,
+          "f1-score": 0.9981515664190963,
+          "support": 720.0
+        },
+        "weighted avg": {
+          "precision": 0.9986187845303868,
+          "recall": 0.9986111111111111,
+          "f1-score": 0.9986123911798911,
+          "support": 720.0
+        }
+      },
+      "confusion_matrix_labels": [
+        "diagnosed_single",
+        "unclassified_error"
+      ],
+      "confusion_matrix": [
+        [
+          539,
+          1
+        ],
+        [
+          0,
+          180
+        ]
+      ]
+    },
+    "misconception_classifier_open_set_on_all_true_eligible_rows": {
+      "rows": 720,
+      "threshold": 0.6508670808898135,
+      "accepted_rows": 544,
+      "abstained_rows": 176,
+      "accepted_correct_known": 536,
+      "accepted_wrong_known": 0,
+      "false_specific_diagnoses_on_unclassified": 8,
+      "diagnosis_precision_all_accepted": 0.9852941176470589,
+      "known_selective_accuracy": 1.0,
+      "known_exact_diagnosis_coverage": 0.9925925925925926,
+      "unclassified_error_rejection_recall": 0.9555555555555556,
+      "false_specific_diagnosis_rate_on_unclassified": 0.044444444444444446,
+      "known_support": 540,
+      "unclassified_support": 180
+    },
+    "misconception_classifier_on_true_diagnosed_rows_with_abstention": {
+      "rows": 540,
+      "accepted_rows": 536,
+      "abstained_rows": 4,
+      "correct_accepted_diagnoses": 536,
+      "incorrect_accepted_diagnoses": 0,
+      "coverage": 0.9925925925925926,
+      "selective_accuracy": 1.0,
+      "exact_correct_diagnosis_rate_over_all_rows": 0.9925925925925926,
+      "macro_f1_with_abstentions_as_misses": 0.9962334014300307,
+      "unthresholded_top1_accuracy_for_reference": 1.0
+    },
+    "end_to_end_misconception_diagnosis": {
+      "n_true_diagnosed_rows": 540,
+      "diagnosis_coverage": 0.9907407407407407,
+      "covered_rows": 535,
+      "abstained_rows": 5,
+      "accuracy_among_covered": 1.0,
+      "exact_correct_diagnoses_all_true_diagnosed": 535,
+      "end_to_end_exact_diagnosis_rate": 0.9907407407407407,
+      "taxonomy_macro_f1_with_abstentions_as_misses": 0.9952757916241063,
+      "taxonomy_classification_report": {
+        "GD_M01_HIGH_LR_ALWAYS_BETTER": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45.0
+        },
+        "GD_M02_GRADIENT_DIRECTION_CONFUSION": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45.0
+        },
+        "GD_M03_LR_EPOCHS_CONFUSION": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45.0
+        },
+        "OG_M01_TRAIN_SCORE_GUARANTEES_GENERALIZATION": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45.0
+        },
+        "OG_M02_COMPLEXITY_ALWAYS_BETTER": {
+          "precision": 1.0,
+          "recall": 0.9555555555555556,
+          "f1-score": 0.9772727272727273,
+          "support": 45.0
+        },
+        "OG_M03_OVERFIT_UNDERFIT_REVERSED": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45.0
+        },
+        "RC_M01_TARGET_TYPE_REVERSAL": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45.0
+        },
+        "RC_M02_LOGISTIC_NAME_CONFUSION": {
+          "precision": 1.0,
+          "recall": 0.9555555555555556,
+          "f1-score": 0.9772727272727273,
+          "support": 45.0
+        },
+        "RC_M03_FIXED_THRESHOLD_ALWAYS_OPTIMAL": {
+          "precision": 1.0,
+          "recall": 0.9777777777777777,
+          "f1-score": 0.9887640449438202,
+          "support": 45.0
+        },
+        "TV_M01_VALIDATION_FITS_WEIGHTS": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45.0
+        },
+        "TV_M02_TEST_SET_TUNING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45.0
+        },
+        "TV_M03_SPLITS_INTERCHANGEABLE": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 45.0
+        },
+        "micro avg": {
+          "precision": 1.0,
+          "recall": 0.9907407407407407,
+          "f1-score": 0.9953488372093023,
+          "support": 540.0
+        },
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 0.9907407407407408,
+          "f1-score": 0.9952757916241063,
+          "support": 540.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 0.9907407407407407,
+          "f1-score": 0.9952757916241063,
+          "support": 540.0
+        }
+      },
+      "taxonomy_confusion_matrix_labels": [
+        "GD_M01_HIGH_LR_ALWAYS_BETTER",
+        "GD_M02_GRADIENT_DIRECTION_CONFUSION",
+        "GD_M03_LR_EPOCHS_CONFUSION",
+        "OG_M01_TRAIN_SCORE_GUARANTEES_GENERALIZATION",
+        "OG_M02_COMPLEXITY_ALWAYS_BETTER",
+        "OG_M03_OVERFIT_UNDERFIT_REVERSED",
+        "RC_M01_TARGET_TYPE_REVERSAL",
+        "RC_M02_LOGISTIC_NAME_CONFUSION",
+        "RC_M03_FIXED_THRESHOLD_ALWAYS_OPTIMAL",
+        "TV_M01_VALIDATION_FITS_WEIGHTS",
+        "TV_M02_TEST_SET_TUNING",
+        "TV_M03_SPLITS_INTERCHANGEABLE"
+      ],
+      "taxonomy_confusion_matrix": [
+        [
+          45,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          45,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          45,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          45,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          43,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          45,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          45,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          43,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          44,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          45,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          45,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          45
+        ]
+      ]
+    }
+  },
+  "integrated_routing_analysis": {
+    "true_eligible_rows": 720,
+    "gate_was_run": 720,
+    "gate_not_run_due_to_correctness_router": 0,
+    "gate_accepted_diagnosis": 539,
+    "gate_abstained": 181,
+    "misconception_confidence_abstained_after_gate": 4,
+    "final_specific_diagnoses_after_both_gates": 535,
+    "not_routed_true_diagnosed_rows": 0,
+    "not_routed_true_unclassified_rows": 0,
+    "true_unclassified_rows": 180,
+    "false_specific_diagnoses_on_unclassified_rows": 0,
+    "unclassified_rows_without_specific_diagnosis": 180,
+    "false_specific_diagnosis_rate_on_unclassified": 0.0
+  },
+  "grouped_diagnostics": {
+    "by_concept_csv": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\integrated_pipeline_evaluation_v0_3_0_20261124_183226\\integrated_metrics_by_concept.csv"
+  },
+  "output_files": {
+    "integrated_test_predictions": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\integrated_pipeline_evaluation_v0_3_0_20261124_183226\\integrated_test_predictions.csv",
+    "gate_standalone_test_predictions": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\integrated_pipeline_evaluation_v0_3_0_20261124_183226\\gate_standalone_test_predictions.csv",
+    "correctness_confusion_matrix": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\integrated_pipeline_evaluation_v0_3_0_20261124_183226\\correctness_confusion_matrix.csv",
+    "gate_confusion_matrix": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\integrated_pipeline_evaluation_v0_3_0_20261124_183226\\gate_confusion_matrix.csv",
+    "integrated_metrics_by_concept": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\integrated_pipeline_evaluation_v0_3_0_20261124_183226\\integrated_metrics_by_concept.csv",
+    "misconception_open_set_standalone_test_predictions": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\integrated_pipeline_evaluation_v0_3_0_20261124_183226\\misconception_open_set_standalone_test_predictions.csv"
+  },
+  "controls": {
+    "inference_features_only": [
+      "question_id",
+      "concept_id",
+      "question_text",
+      "student_answer"
+    ],
+    "labels_used_only_after_predictions_for_scoring": true,
+    "models_retrained": false,
+    "threshold_reselected": false,
+    "test_used_for_model_or_threshold_selection": false,
+    "source_data_changed": false,
+    "model_artifacts_changed": false,
+    "candidate_production_approved": false,
+    "user_approval_assumption_recorded": true,
+    "source_review_status_preserved": {
+      "pending_human_review": 6600
+    }
+  },
+  "limitations": [
+    "This is an integrated evaluation on the existing test_unseen_questions split; the same split has already been inspected in prior analyses, so it is exploratory rather than a fresh blind final test.",
+    "The standalone Gate metrics isolate the Gate by running it on the true incorrect/partially_correct subset; integrated routing metrics separately account for correctness-router decisions.",
+    "The 0.967542 Diagnosis Gate threshold and the misconception open-set threshold are separate policies applied at different stages.",
+    "The 0.650867 misconception threshold was selected on the validation split in the referenced open-set report and is reused unchanged here; this script does not tune it.",
+    "Raw LogisticRegression predict_proba maxima are ranking scores, not independently calibrated probabilities of a correct diagnosis.",
+    "All source responses remain synthetic_procedural; this does not establish generalization to real student responses."
+  ]
+}

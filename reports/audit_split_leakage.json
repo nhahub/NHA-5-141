@@ -1,0 +1,25 @@
+{
+  "audit": "audit_split_leakage",
+  "dataset_version": "0.3.0",
+  "status": "PASS",
+  "checked_at_utc": "2026-11-24T12:15:07.240621+00:00",
+  "checks": {
+    "question_ids_disjoint_across_splits": true,
+    "all_responses_follow_question_split": true,
+    "student_ids_disjoint_across_splits": true,
+    "response_ids_unique": true,
+    "no_cross_split_answer_duplicates": true,
+    "shared_template_families_not_split_specific": true,
+    "template_families_not_one_to_one_with_labels": true,
+    "no_target_columns_as_model_input_fields": true
+  },
+  "details": {
+    "question_id_overlap_count": 0,
+    "responses_with_question_split_mismatch": 0,
+    "student_ids_crossing_splits": 0,
+    "duplicate_response_ids": 0,
+    "cross_split_duplicate_answer_groups": 0,
+    "template_families_shared_across_splits": true,
+    "template_families_shared_across_correctness_classes": true
+  }
+}

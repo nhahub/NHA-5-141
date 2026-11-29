@@ -1,0 +1,124 @@
+{
+  "artifact": "Adaptive Tutor AI - Live Evaluation Batch",
+  "version": "0.4.2",
+  "created_at_utc": "2026-11-22T21:22:08.331814+00:00",
+  "model": "gemini-3.1-flash-lite",
+  "question_id": "RC_01_Q001",
+  "test_type": "synthetic_live_evaluation",
+  "sme_approval": "pending_sme_review",
+  "mastery_update": false,
+  "automatic_retry": false,
+  "cases": [
+    {
+      "case_id": "RC_LIVE_01_CORRECT",
+      "category": "correct_understanding",
+      "answer": "Classification predicts a category or class label, while regression predicts a measured numerical quantity. The meaning of the target determines the task, not simply how its values are stored.",
+      "result": {
+        "status": "completed",
+        "correctness": "partially_correct",
+        "diagnosis_validation_status": "no_candidate",
+        "misconception_ids": [],
+        "recommended_action": "ask_for_clarification",
+        "borderline_assessment": {
+          "status": "no_borderline_match",
+          "misconception_ids": [],
+          "evidence": [],
+          "reason": "No supplied borderline condition was supported by the answer."
+        },
+        "execution_stage": "completed",
+        "execution_error_type": null
+      },
+      "execution_error": false,
+      "api_request_attempts": 2,
+      "elapsed_seconds": 11.28
+    },
+    {
+      "case_id": "RC_LIVE_02_MISCONCEPTION",
+      "category": "clear_misconception",
+      "answer": "There are only two possible outcomes, which makes the problem regression rather than classification.",
+      "result": {
+        "status": "completed",
+        "correctness": "incorrect",
+        "diagnosis_validation_status": "supported_pending_sme_review",
+        "misconception_ids": [
+          "RC_M01_TARGET_TYPE_REVERSAL"
+        ],
+        "recommended_action": "pending_sme_review",
+        "execution_stage": "completed",
+        "execution_error_type": null
+      },
+      "execution_error": false,
+      "api_request_attempts": 2,
+      "elapsed_seconds": 13.42
+    },
+    {
+      "case_id": "RC_LIVE_03_BORDERLINE",
+      "category": "borderline",
+      "answer": "The target is an ordered rating from 1 to 5; I would first clarify whether the scale is treated as ordinal categories or as an approximately interval-valued measurement.",
+      "result": {
+        "status": "completed",
+        "correctness": "insufficient_evidence",
+        "diagnosis_validation_status": "abstained_borderline",
+        "misconception_ids": [],
+        "recommended_action": "ask_for_clarification",
+        "execution_stage": "completed",
+        "execution_error_type": null
+      },
+      "execution_error": false,
+      "api_request_attempts": 2,
+      "elapsed_seconds": 14.58
+    },
+    {
+      "case_id": "RC_LIVE_04_INSUFFICIENT",
+      "category": "insufficient_evidence",
+      "answer": "I am not sure. I would need more information about the target and what it represents before choosing the appropriate task.",
+      "result": {
+        "status": "completed",
+        "correctness": "insufficient_evidence",
+        "diagnosis_validation_status": "no_candidate",
+        "misconception_ids": [],
+        "recommended_action": "ask_for_clarification",
+        "borderline_assessment": {
+          "status": "no_borderline_match",
+          "misconception_ids": [],
+          "evidence": [],
+          "reason": "No supplied borderline condition was supported by the answer."
+        },
+        "execution_stage": "completed",
+        "execution_error_type": null
+      },
+      "execution_error": false,
+      "api_request_attempts": 2,
+      "elapsed_seconds": 14.48
+    },
+    {
+      "case_id": "RC_LIVE_05_OFF_TOPIC",
+      "category": "off_topic",
+      "answer": "The weather is sunny today, and I enjoy playing football with my friends on weekends.",
+      "result": {
+        "status": "completed",
+        "correctness": "off_topic",
+        "diagnosis_validation_status": "no_candidate",
+        "misconception_ids": [],
+        "recommended_action": "ask_for_clarification",
+        "borderline_assessment": {
+          "status": "no_borderline_match",
+          "misconception_ids": [],
+          "evidence": [],
+          "reason": "No supplied borderline condition was supported by the answer."
+        },
+        "execution_stage": "completed",
+        "execution_error_type": null
+      },
+      "execution_error": false,
+      "api_request_attempts": 2,
+      "elapsed_seconds": 12.81
+    }
+  ],
+  "completed_cases": 5,
+  "total_api_request_attempts": 10,
+  "elapsed_seconds": 66.58,
+  "stop_reason": null,
+  "skipped_cases": 0,
+  "final_status": "completed_all_cases"
+}

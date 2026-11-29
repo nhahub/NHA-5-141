@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "task": "read_only_adaptive_feedback_engine_candidate",
+  "mode": "project_sample_smoke_test",
+  "created_at_local": "2026-11-17T23:30:35.705848+02:00",
+  "runtime": {
+    "python": "3.11.9",
+    "scikit_learn": "1.9.1"
+  },
+  "threshold_policy": {
+    "diagnosis_gate_threshold": 0.9675421887000231,
+    "misconception_open_set_threshold": 0.6508670808898135,
+    "misconception_score": "maximum row-normalized raw predict_proba across 12 classes",
+    "selected_on": "validation split in referenced open-set report",
+    "independently_calibrated_probability": false
+  },
+  "input_rows": 64,
+  "output_rows": 64,
+  "pipeline_status_counts": {
+    "diagnosed": 38,
+    "abstained_by_diagnosis_gate": 13,
+    "no_misconception_for_correct_answer": 5,
+    "abstained_insufficient_evidence": 4,
+    "off_topic": 4
+  },
+  "feedback_mode_counts": {
+    "partial_credit_targeted_remediation": 23,
+    "targeted_misconception_remediation": 15,
+    "diagnostic_clarification": 13,
+    "positive_reinforcement": 5,
+    "request_elaboration": 4,
+    "rephrase_and_redirect": 4
+  },
+  "specific_diagnosis_rows": 38,
+  "taxonomy_and_intervention_reference": {
+    "taxonomy_file_found": true,
+    "interventions_file_found": true,
+    "taxonomy_rows": 12,
+    "intervention_rows": 36,
+    "taxonomy_validation_status_counts": {},
+    "intervention_validation_status_counts": {},
+    "missing_taxonomy_labels": [],
+    "taxonomy_labels_loaded": 12,
+    "intervention_keys_loaded": 12,
+    "missing_taxonomy_labels_used_in_predictions": []
+  },
+  "output_csv": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\adaptive_feedback_candidate_v0_3_0_20261117_233035\\adaptive_feedback_predictions.csv",
+  "models_retrained": false,
+  "threshold_reselected": false,
+  "source_data_changed": false,
+  "model_artifacts_changed": false,
+  "production_approved": false,
+  "user_approval_assumption_recorded": true,
+  "limitations": [
+    "This is a deterministic feedback candidate, not a validated instructional intervention study.",
+    "Misconception max scores are raw row-normalized predict_proba ranking scores, not independently calibrated probabilities of correctness.",
+    "Specific remediation text is loaded only from the supplied project taxonomy/intervention tables; missing entries use conservative generic prompts.",
+    "Intervention validation_status values are preserved exactly as stored and are not silently upgraded.",
+    "The model/data remain synthetic-procedural prototype artifacts; no real-student learning gain is established."
+  ]
+}

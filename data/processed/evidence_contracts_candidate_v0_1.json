@@ -1,0 +1,469 @@
+{
+  "artifact": "Adaptive Tutor AI — Evidence Contracts",
+  "version": "0.1-candidate",
+  "status": "DRAFT_NOT_APPROVED_FOR_PRODUCTION",
+  "source_file": "misconceptions(5).csv",
+  "source_row_count": 12,
+  "contract_count": 12,
+  "design_notes": [
+    "The source evidence_requirements, boundary_rules, positive_examples, negative_examples, borderline_cases and confusable_categories are preserved verbatim from the selected taxonomy file.",
+    "Natural-language evidence requirements are not converted into guessed regex rules.",
+    "GD_M02 has explicit structural conditions because its source evidence requirement specifically requires a plus-gradient parameter update for a minimization objective.",
+    "All source rows remain pending_sme_review; this artifact does not promote taxonomy records to approved labels.",
+    "A semantic reviewer is advisory; deterministic gates can reject missing required structure but cannot prove semantic correctness for every natural-language condition."
+  ],
+  "contracts": [
+    {
+      "misconception_id": "RC_M01_TARGET_TYPE_REVERSAL",
+      "concept_id": "RC_01",
+      "misconception_name": "Target type reversal",
+      "contract_version": "0.1-candidate",
+      "source_review_status": "pending_sme_review",
+      "enforcement_mode": "semantic_required",
+      "required_evidence": "A phrase explicitly treating numeric class codes as a continuous target or reversing category and quantity prediction.",
+      "boundary_rules": {
+        "positive": "Correctly identifies that the modelling objective depends on the meaning of the target, not its storage representation.",
+        "negative": "Selects regression solely because class labels are numeric, or reverses regression and classification purposes.",
+        "borderline": "Ordinal labels may have an order, but that alone does not establish a continuous measurement scale; task design and loss must be justified.",
+        "evidence": "A phrase explicitly treating numeric class codes as a continuous target or reversing category and quantity prediction."
+      },
+      "positive_examples": [
+        "The target represents a measured amount, so regression fits the goal; a coded class remains classification even if stored as 0 or 1.",
+        "Severity bands are categories, while response time is a measured quantity, so the two outputs need different task formulations."
+      ],
+      "negative_examples": [
+        "The labels are 0, 1 and 2, so I would use regression because the target column is numeric.",
+        "There are only two possible outcomes, which makes the problem regression rather than classification."
+      ],
+      "borderline_cases": [
+        "The target is an ordered rating from 1 to 5; I would first clarify whether the scale is treated as ordinal categories or as an approximately interval-valued measurement."
+      ],
+      "confusable_categories": [
+        "RC_M02_LOGISTIC_NAME_CONFUSION"
+      ],
+      "mandatory_conditions": [],
+      "decision_policy": {
+        "accept_only_if": "The evidence quote is an exact substring of the student answer AND the semantic reviewer confirms that it satisfies required_evidence and the positive boundary without triggering a negative or borderline exclusion.",
+        "reject_if": "The quote is absent, contradicts the required evidence, matches a negative example/boundary, or fails a mandatory condition.",
+        "abstain_if": "The answer is ambiguous, the objective/context is missing, the reviewer cannot distinguish a borderline case, or required evidence is insufficient.",
+        "sme_gate": "Do not treat an accepted candidate as an approved gold diagnosis while source_review_status is pending_sme_review."
+      }
+    },
+    {
+      "misconception_id": "RC_M02_LOGISTIC_NAME_CONFUSION",
+      "concept_id": "RC_01",
+      "misconception_name": "Logistic Regression name confusion",
+      "contract_version": "0.1-candidate",
+      "source_review_status": "pending_sme_review",
+      "enforcement_mode": "semantic_required",
+      "required_evidence": "An explicit claim that Logistic Regression predicts a continuous outcome rather than class probability.",
+      "boundary_rules": {
+        "positive": "States that Logistic Regression is a classification estimator and that its score/probability is used by a class decision rule.",
+        "negative": "Treats Logistic Regression as a continuous-target regressor solely because of its name or misinterprets its probability as a numeric target.",
+        "borderline": "A probability is numeric and continuous, but it represents estimated class probability rather than the continuous target value being regressed.",
+        "evidence": "An explicit claim that Logistic Regression predicts a continuous outcome rather than class probability."
+      },
+      "positive_examples": [
+        "Logistic Regression estimates the probability of a class; a decision rule then converts that score into a predicted label.",
+        "Even though the name contains regression, the usual logistic classifier is used for categorical outcomes, not to estimate a house price."
+      ],
+      "negative_examples": [
+        "It is called regression, so it predicts a continuous value like the price of a house.",
+        "The sigmoid output is the actual measured target, not a probability associated with a class."
+      ],
+      "borderline_cases": [
+        "The model outputs a decimal between zero and one; that number is a probability estimate, but the final class still depends on a decision rule."
+      ],
+      "confusable_categories": [
+        "RC_M01_TARGET_TYPE_REVERSAL",
+        "RC_M03_FIXED_THRESHOLD_ALWAYS_OPTIMAL"
+      ],
+      "mandatory_conditions": [],
+      "decision_policy": {
+        "accept_only_if": "The evidence quote is an exact substring of the student answer AND the semantic reviewer confirms that it satisfies required_evidence and the positive boundary without triggering a negative or borderline exclusion.",
+        "reject_if": "The quote is absent, contradicts the required evidence, matches a negative example/boundary, or fails a mandatory condition.",
+        "abstain_if": "The answer is ambiguous, the objective/context is missing, the reviewer cannot distinguish a borderline case, or required evidence is insufficient.",
+        "sme_gate": "Do not treat an accepted candidate as an approved gold diagnosis while source_review_status is pending_sme_review."
+      }
+    },
+    {
+      "misconception_id": "RC_M03_FIXED_THRESHOLD_ALWAYS_OPTIMAL",
+      "concept_id": "RC_01",
+      "misconception_name": "Universal 0.5 threshold belief",
+      "contract_version": "0.1-candidate",
+      "source_review_status": "pending_sme_review",
+      "enforcement_mode": "semantic_required",
+      "required_evidence": "A claim that 0.5 must always be used or is always optimal without contextual evaluation.",
+      "boundary_rules": {
+        "positive": "Recognizes that 0.5 is a default rather than a universal optimum and selects/compares thresholds using validation data and an explicit objective.",
+        "negative": "Claims 0.5 is mandatory or universally optimal, independent of error costs, class distribution or metric.",
+        "borderline": "Using 0.5 may be justified for a stated objective and suitable assumptions; it is not a misconception unless universality is asserted.",
+        "evidence": "A claim that 0.5 must always be used or is always optimal without contextual evaluation."
+      },
+      "positive_examples": [
+        "A 0.5 cutoff is a default choice, not a universal optimum; I would select a threshold on validation data to reflect the required precision-recall or cost trade-off.",
+        "When missed positives are expensive, a lower threshold may be justified, provided the validation results support that decision."
+      ],
+      "negative_examples": [
+        "Half is always the mathematically best threshold, whatever the class balance or the cost of mistakes.",
+        "Changing 0.5 would make the classifier incorrect, so I would never compare other cutoffs."
+      ],
+      "borderline_cases": [
+        "I would keep 0.5 initially because no business cost or metric has been specified, then test alternatives if the task objective requires it."
+      ],
+      "confusable_categories": [
+        "RC_M02_LOGISTIC_NAME_CONFUSION"
+      ],
+      "mandatory_conditions": [],
+      "decision_policy": {
+        "accept_only_if": "The evidence quote is an exact substring of the student answer AND the semantic reviewer confirms that it satisfies required_evidence and the positive boundary without triggering a negative or borderline exclusion.",
+        "reject_if": "The quote is absent, contradicts the required evidence, matches a negative example/boundary, or fails a mandatory condition.",
+        "abstain_if": "The answer is ambiguous, the objective/context is missing, the reviewer cannot distinguish a borderline case, or required evidence is insufficient.",
+        "sme_gate": "Do not treat an accepted candidate as an approved gold diagnosis while source_review_status is pending_sme_review."
+      }
+    },
+    {
+      "misconception_id": "OG_M01_TRAIN_SCORE_GUARANTEES_GENERALIZATION",
+      "concept_id": "OG_01",
+      "misconception_name": "Training score guarantees generalization",
+      "contract_version": "0.1-candidate",
+      "source_review_status": "pending_sme_review",
+      "enforcement_mode": "semantic_required",
+      "required_evidence": "An explicit guarantee or inference about unseen performance drawn solely from training metrics.",
+      "boundary_rules": {
+        "positive": "Separates fit on training examples from performance on held-out/unseen examples and requests independent evaluation.",
+        "negative": "Uses a high training score alone as proof of real-world generalization.",
+        "borderline": "A high training score is evidence of fit on training data, but not sufficient evidence of generalization.",
+        "evidence": "An explicit guarantee or inference about unseen performance drawn solely from training metrics."
+      },
+      "positive_examples": [
+        "A high training score only describes fit on the training examples; I need held-out validation evidence before judging generalization.",
+        "The gap between training and validation performance matters more than the training score alone when checking whether the pattern transfers."
+      ],
+      "negative_examples": [
+        "Training accuracy is 99%, so the model will also be accurate on new users.",
+        "A model cannot be overfit if its training loss is very low."
+      ],
+      "borderline_cases": [
+        "A strong training score is encouraging evidence of fit, but it is not enough to conclude that unseen performance will also be strong."
+      ],
+      "confusable_categories": [
+        "OG_M02_COMPLEXITY_ALWAYS_BETTER",
+        "OG_M03_OVERFIT_UNDERFIT_REVERSED"
+      ],
+      "mandatory_conditions": [],
+      "decision_policy": {
+        "accept_only_if": "The evidence quote is an exact substring of the student answer AND the semantic reviewer confirms that it satisfies required_evidence and the positive boundary without triggering a negative or borderline exclusion.",
+        "reject_if": "The quote is absent, contradicts the required evidence, matches a negative example/boundary, or fails a mandatory condition.",
+        "abstain_if": "The answer is ambiguous, the objective/context is missing, the reviewer cannot distinguish a borderline case, or required evidence is insufficient.",
+        "sme_gate": "Do not treat an accepted candidate as an approved gold diagnosis while source_review_status is pending_sme_review."
+      }
+    },
+    {
+      "misconception_id": "OG_M02_COMPLEXITY_ALWAYS_BETTER",
+      "concept_id": "OG_01",
+      "misconception_name": "Complexity is always better",
+      "contract_version": "0.1-candidate",
+      "source_review_status": "pending_sme_review",
+      "enforcement_mode": "semantic_required",
+      "required_evidence": "An unconditional statement that increasing capacity always improves generalization.",
+      "boundary_rules": {
+        "positive": "Explains the bias/variance and data-capacity trade-off and chooses complexity using validation evidence.",
+        "negative": "Claims model complexity is unconditionally beneficial for unseen-data performance.",
+        "borderline": "A more complex model may be better in a particular experiment if validation evidence supports it; the error is claiming it always is.",
+        "evidence": "An unconditional statement that increasing capacity always improves generalization."
+      },
+      "positive_examples": [
+        "More capacity can reduce underfitting, but it may also fit noise; compare held-out performance before choosing the larger model.",
+        "The deeper network has lower training loss but worse validation loss, so the extra complexity has not improved generalization."
+      ],
+      "negative_examples": [
+        "Adding layers always makes a model more accurate because it can learn more patterns.",
+        "A larger model must generalize better because it has more parameters to represent the data."
+      ],
+      "borderline_cases": [
+        "A more complex model could help if the current one is underfitting, but I would need validation evidence to decide whether the extra capacity helps."
+      ],
+      "confusable_categories": [
+        "OG_M01_TRAIN_SCORE_GUARANTEES_GENERALIZATION",
+        "OG_M03_OVERFIT_UNDERFIT_REVERSED"
+      ],
+      "mandatory_conditions": [],
+      "decision_policy": {
+        "accept_only_if": "The evidence quote is an exact substring of the student answer AND the semantic reviewer confirms that it satisfies required_evidence and the positive boundary without triggering a negative or borderline exclusion.",
+        "reject_if": "The quote is absent, contradicts the required evidence, matches a negative example/boundary, or fails a mandatory condition.",
+        "abstain_if": "The answer is ambiguous, the objective/context is missing, the reviewer cannot distinguish a borderline case, or required evidence is insufficient.",
+        "sme_gate": "Do not treat an accepted candidate as an approved gold diagnosis while source_review_status is pending_sme_review."
+      }
+    },
+    {
+      "misconception_id": "OG_M03_OVERFIT_UNDERFIT_REVERSED",
+      "concept_id": "OG_01",
+      "misconception_name": "Overfitting and underfitting reversed",
+      "contract_version": "0.1-candidate",
+      "source_review_status": "pending_sme_review",
+      "enforcement_mode": "semantic_required",
+      "required_evidence": "A phrase that assigns memorization/high train-low validation to underfitting or low train fit to overfitting.",
+      "boundary_rules": {
+        "positive": "Correctly links underfitting to inadequate fit on training data and overfitting to a train/unseen generalization gap.",
+        "negative": "Swaps the definitions or assigns the wrong learning-curve pattern to either condition.",
+        "borderline": "Poor performance on both train and validation may suggest underfitting, but diagnosis should consider optimization and data quality too.",
+        "evidence": "A phrase that assigns memorization/high train-low validation to underfitting or low train fit to overfitting."
+      },
+      "positive_examples": [
+        "Overfitting is strong training fit with weaker unseen performance; underfitting means the model fails to capture the training pattern adequately.",
+        "A large train-validation gap suggests overfitting, while poor performance on both sets may indicate underfitting."
+      ],
+      "negative_examples": [
+        "Overfitting means the model is too simple to learn the training data, while underfitting means it memorizes noise.",
+        "A model with low training and validation scores is overfitting because both scores are small."
+      ],
+      "borderline_cases": [
+        "The model has low scores on both sets; that can be consistent with underfitting, but data quality and metric choice should also be checked."
+      ],
+      "confusable_categories": [
+        "OG_M01_TRAIN_SCORE_GUARANTEES_GENERALIZATION",
+        "OG_M02_COMPLEXITY_ALWAYS_BETTER"
+      ],
+      "mandatory_conditions": [],
+      "decision_policy": {
+        "accept_only_if": "The evidence quote is an exact substring of the student answer AND the semantic reviewer confirms that it satisfies required_evidence and the positive boundary without triggering a negative or borderline exclusion.",
+        "reject_if": "The quote is absent, contradicts the required evidence, matches a negative example/boundary, or fails a mandatory condition.",
+        "abstain_if": "The answer is ambiguous, the objective/context is missing, the reviewer cannot distinguish a borderline case, or required evidence is insufficient.",
+        "sme_gate": "Do not treat an accepted candidate as an approved gold diagnosis while source_review_status is pending_sme_review."
+      }
+    },
+    {
+      "misconception_id": "TV_M01_VALIDATION_FITS_WEIGHTS",
+      "concept_id": "TV_01",
+      "misconception_name": "Validation data fits weights",
+      "contract_version": "0.1-candidate",
+      "source_review_status": "pending_sme_review",
+      "enforcement_mode": "semantic_required",
+      "required_evidence": "Explicit statement that validation labels/examples are normally used in gradient updates.",
+      "boundary_rules": {
+        "positive": "States that weight fitting uses training data and validation is used for model selection/monitoring, with caveats about explicit retraining protocols.",
+        "negative": "Treats validation data as the ordinary gradient/weight update set.",
+        "borderline": "After selecting hyperparameters, a separately documented final refit may include training plus validation data before a final test; that is not the normal validation role during model selection.",
+        "evidence": "Explicit statement that validation labels/examples are normally used in gradient updates."
+      },
+      "positive_examples": [
+        "Training batches update the weights; validation metrics are monitored for model selection and do not normally drive gradient updates.",
+        "I would evaluate on validation data without backpropagating through it in the ordinary training loop."
+      ],
+      "negative_examples": [
+        "After each validation batch, the optimizer should update the network weights using the validation loss.",
+        "Validation data is where the model learns the parameters, while training data is only used to compare models."
+      ],
+      "borderline_cases": [
+        "A specialized training procedure may deliberately use validation-like feedback, but that is not the ordinary held-out validation role and must be described explicitly."
+      ],
+      "confusable_categories": [
+        "TV_M02_TEST_SET_TUNING",
+        "TV_M03_SPLITS_INTERCHANGEABLE"
+      ],
+      "mandatory_conditions": [],
+      "decision_policy": {
+        "accept_only_if": "The evidence quote is an exact substring of the student answer AND the semantic reviewer confirms that it satisfies required_evidence and the positive boundary without triggering a negative or borderline exclusion.",
+        "reject_if": "The quote is absent, contradicts the required evidence, matches a negative example/boundary, or fails a mandatory condition.",
+        "abstain_if": "The answer is ambiguous, the objective/context is missing, the reviewer cannot distinguish a borderline case, or required evidence is insufficient.",
+        "sme_gate": "Do not treat an accepted candidate as an approved gold diagnosis while source_review_status is pending_sme_review."
+      }
+    },
+    {
+      "misconception_id": "TV_M02_TEST_SET_TUNING",
+      "concept_id": "TV_01",
+      "misconception_name": "Test-set tuning is acceptable",
+      "contract_version": "0.1-candidate",
+      "source_review_status": "pending_sme_review",
+      "enforcement_mode": "semantic_required",
+      "required_evidence": "A statement endorsing repeated model selection or threshold tuning against final test results.",
+      "boundary_rules": {
+        "positive": "Reserves the final test set for a single final evaluation and uses validation/cross-validation for decisions.",
+        "negative": "Uses the final test set repeatedly to make model or threshold decisions while still treating its score as unbiased.",
+        "borderline": "A one-time test check after all decisions is valid; repeated checks or changes based on test results compromise the holdout.",
+        "evidence": "A statement endorsing repeated model selection or threshold tuning against final test results."
+      },
+      "positive_examples": [
+        "I would choose hyperparameters with training and validation data, then evaluate once on a test set that has not influenced those choices.",
+        "Repeatedly checking test performance while changing the architecture turns the test set into development data and makes the final estimate optimistic."
+      ],
+      "negative_examples": [
+        "I would try architectures until the test score is highest, then report that score as unbiased final performance.",
+        "It is fine to tune against the test set as long as I do not train the model weights on it."
+      ],
+      "borderline_cases": [
+        "A test set may be used for a final diagnostic after the model is frozen; any subsequent model choice based on that result means it is no longer a clean final test."
+      ],
+      "confusable_categories": [
+        "TV_M01_VALIDATION_FITS_WEIGHTS",
+        "TV_M03_SPLITS_INTERCHANGEABLE"
+      ],
+      "mandatory_conditions": [],
+      "decision_policy": {
+        "accept_only_if": "The evidence quote is an exact substring of the student answer AND the semantic reviewer confirms that it satisfies required_evidence and the positive boundary without triggering a negative or borderline exclusion.",
+        "reject_if": "The quote is absent, contradicts the required evidence, matches a negative example/boundary, or fails a mandatory condition.",
+        "abstain_if": "The answer is ambiguous, the objective/context is missing, the reviewer cannot distinguish a borderline case, or required evidence is insufficient.",
+        "sme_gate": "Do not treat an accepted candidate as an approved gold diagnosis while source_review_status is pending_sme_review."
+      }
+    },
+    {
+      "misconception_id": "TV_M03_SPLITS_INTERCHANGEABLE",
+      "concept_id": "TV_01",
+      "misconception_name": "Dataset splits are interchangeable",
+      "contract_version": "0.1-candidate",
+      "source_review_status": "pending_sme_review",
+      "enforcement_mode": "semantic_required",
+      "required_evidence": "An explicit claim that train/validation/test have equivalent purposes or can be freely exchanged.",
+      "boundary_rules": {
+        "positive": "Distinguishes the three roles and explains why information flow between them matters.",
+        "negative": "Claims their roles can be swapped freely or uses training data as unseen evaluation.",
+        "borderline": "A final refit may combine train and validation after selection; test must remain untouched for final evaluation.",
+        "evidence": "An explicit claim that train/validation/test have equivalent purposes or can be freely exchanged."
+      },
+      "positive_examples": [
+        "Training fits parameters, validation supports model selection, and the untouched test set estimates final performance; their roles are related but not interchangeable.",
+        "I would keep the same partition roles throughout development so that the test score remains an independent final check."
+      ],
+      "negative_examples": [
+        "All three partitions are just labelled data, so I can swap them whenever one has more examples.",
+        "The validation set and test set mean the same thing and can both be used to tune the model."
+      ],
+      "borderline_cases": [
+        "Cross-validation rotates which folds serve as training and validation within development, but a separate final test set should remain untouched if an unbiased final estimate is required."
+      ],
+      "confusable_categories": [
+        "TV_M01_VALIDATION_FITS_WEIGHTS",
+        "TV_M02_TEST_SET_TUNING"
+      ],
+      "mandatory_conditions": [],
+      "decision_policy": {
+        "accept_only_if": "The evidence quote is an exact substring of the student answer AND the semantic reviewer confirms that it satisfies required_evidence and the positive boundary without triggering a negative or borderline exclusion.",
+        "reject_if": "The quote is absent, contradicts the required evidence, matches a negative example/boundary, or fails a mandatory condition.",
+        "abstain_if": "The answer is ambiguous, the objective/context is missing, the reviewer cannot distinguish a borderline case, or required evidence is insufficient.",
+        "sme_gate": "Do not treat an accepted candidate as an approved gold diagnosis while source_review_status is pending_sme_review."
+      }
+    },
+    {
+      "misconception_id": "GD_M01_HIGH_LR_ALWAYS_BETTER",
+      "concept_id": "GD_01",
+      "misconception_name": "Higher learning rate is always better",
+      "contract_version": "0.1-candidate",
+      "source_review_status": "pending_sme_review",
+      "enforcement_mode": "semantic_required",
+      "required_evidence": "An unconditional statement that higher learning rate always improves convergence or final performance.",
+      "boundary_rules": {
+        "positive": "Explains the step-size trade-off and recognizes overshooting/instability as possible at excessive values.",
+        "negative": "Claims a larger learning rate is unconditionally faster or better.",
+        "borderline": "Increasing learning rate may improve speed in a given range; the misconception is claiming no adverse upper bound.",
+        "evidence": "An unconditional statement that higher learning rate always improves convergence or final performance."
+      },
+      "positive_examples": [
+        "A larger learning rate can speed initial progress but may overshoot or diverge; I would compare stable values rather than assume the largest is best.",
+        "The loss oscillates at the high setting, so reducing the learning rate is a reasonable experiment."
+      ],
+      "negative_examples": [
+        "Increasing the learning rate always makes optimization faster and improves the final result.",
+        "If the loss jumps around, I should raise the learning rate again to reach the minimum sooner."
+      ],
+      "borderline_cases": [
+        "A modest increase may help when steps are too small, but whether it is beneficial depends on the objective and observed stability."
+      ],
+      "confusable_categories": [
+        "GD_M03_LR_EPOCHS_CONFUSION"
+      ],
+      "mandatory_conditions": [],
+      "decision_policy": {
+        "accept_only_if": "The evidence quote is an exact substring of the student answer AND the semantic reviewer confirms that it satisfies required_evidence and the positive boundary without triggering a negative or borderline exclusion.",
+        "reject_if": "The quote is absent, contradicts the required evidence, matches a negative example/boundary, or fails a mandatory condition.",
+        "abstain_if": "The answer is ambiguous, the objective/context is missing, the reviewer cannot distinguish a borderline case, or required evidence is insufficient.",
+        "sme_gate": "Do not treat an accepted candidate as an approved gold diagnosis while source_review_status is pending_sme_review."
+      }
+    },
+    {
+      "misconception_id": "GD_M02_GRADIENT_DIRECTION_CONFUSION",
+      "concept_id": "GD_01",
+      "misconception_name": "Gradient direction confusion",
+      "contract_version": "0.1-candidate",
+      "source_review_status": "pending_sme_review",
+      "enforcement_mode": "semantic_and_explicit_update_structure",
+      "required_evidence": "The answer explicitly gives a plus-gradient parameter update for minimizing the objective.",
+      "boundary_rules": {
+        "positive": "For the explicitly stated minimization objective, correctly uses the negative-gradient update and distinguishes ascent.",
+        "negative": "Uses the positive gradient direction for minimization or says gradient points toward decreasing objective by definition.",
+        "borderline": "For maximizing the objective, gradient ascent uses the positive gradient; the prompt must clearly state minimization before assigning this diagnosis.",
+        "evidence": "The answer explicitly gives a plus-gradient parameter update for minimizing the objective."
+      },
+      "positive_examples": [
+        "For minimization, gradient descent subtracts the learning-rate-scaled gradient: theta_new equals theta_old minus eta times the gradient.",
+        "If the derivative is negative, subtracting the gradient moves the parameter in the positive direction, which is the downhill direction locally."
+      ],
+      "negative_examples": [
+        "To minimize the loss, I should add the gradient because the gradient points toward the minimum.",
+        "Gradient descent follows the positive gradient, while gradient ascent subtracts it."
+      ],
+      "borderline_cases": [
+        "The positive-gradient update is used for ascent; if the objective is maximization, the sign convention changes, so the task must state which objective is intended."
+      ],
+      "confusable_categories": [
+        "GD_M01_HIGH_LR_ALWAYS_BETTER"
+      ],
+      "mandatory_conditions": [
+        {
+          "condition": "objective_is_minimization",
+          "description": "The student statement must explicitly concern minimizing the objective/loss.",
+          "source": "boundary_rules.borderline and evidence_requirements",
+          "hard_gate": "required"
+        },
+        {
+          "condition": "parameter_update_uses_positive_gradient",
+          "description": "The student must explicitly state or write a parameter update that adds the gradient (positive-gradient direction); merely defining the gradient as steepest increase is insufficient.",
+          "source": "evidence_requirements",
+          "hard_gate": "required"
+        }
+      ],
+      "decision_policy": {
+        "accept_only_if": "The evidence quote is an exact substring of the student answer AND the semantic reviewer confirms that it satisfies required_evidence and the positive boundary without triggering a negative or borderline exclusion.",
+        "reject_if": "The quote is absent, contradicts the required evidence, matches a negative example/boundary, or fails a mandatory condition.",
+        "abstain_if": "The answer is ambiguous, the objective/context is missing, the reviewer cannot distinguish a borderline case, or required evidence is insufficient.",
+        "sme_gate": "Do not treat an accepted candidate as an approved gold diagnosis while source_review_status is pending_sme_review."
+      }
+    },
+    {
+      "misconception_id": "GD_M03_LR_EPOCHS_CONFUSION",
+      "concept_id": "GD_01",
+      "misconception_name": "Learning rate and epochs confusion",
+      "contract_version": "0.1-candidate",
+      "source_review_status": "pending_sme_review",
+      "enforcement_mode": "semantic_required",
+      "required_evidence": "An explicit equation or conflation between learning rate and number of dataset passes.",
+      "boundary_rules": {
+        "positive": "Defines learning rate as update step size and epoch as a full pass through the training dataset; treats them as independent hyperparameters.",
+        "negative": "Equates the concepts or says one automatically determines the other.",
+        "borderline": "Changing learning rate may affect how many epochs are needed to reach a target, but it does not change what an epoch means or the configured epoch count.",
+        "evidence": "An explicit equation or conflation between learning rate and number of dataset passes."
+      },
+      "positive_examples": [
+        "The learning rate controls the size of a parameter update; epochs count complete passes through the training dataset.",
+        "Running for more epochs increases data passes, whereas changing the learning rate changes the step scale, not the number of passes."
+      ],
+      "negative_examples": [
+        "A higher learning rate makes the model see the training dataset more times.",
+        "Increasing epochs makes each gradient update larger, even if the learning rate stays fixed."
+      ],
+      "borderline_cases": [
+        "With a fixed batch size, an epoch contains a predictable number of update steps, but the learning-rate value does not itself determine how many epochs are run."
+      ],
+      "confusable_categories": [
+        "GD_M01_HIGH_LR_ALWAYS_BETTER"
+      ],
+      "mandatory_conditions": [],
+      "decision_policy": {
+        "accept_only_if": "The evidence quote is an exact substring of the student answer AND the semantic reviewer confirms that it satisfies required_evidence and the positive boundary without triggering a negative or borderline exclusion.",
+        "reject_if": "The quote is absent, contradicts the required evidence, matches a negative example/boundary, or fails a mandatory condition.",
+        "abstain_if": "The answer is ambiguous, the objective/context is missing, the reviewer cannot distinguish a borderline case, or required evidence is insufficient.",
+        "sme_gate": "Do not treat an accepted candidate as an approved gold diagnosis while source_review_status is pending_sme_review."
+      }
+    }
+  ]
+}

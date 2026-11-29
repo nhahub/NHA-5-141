@@ -1,0 +1,45 @@
+{
+  "audit": "validate_dataset",
+  "dataset_version": "0.3.0",
+  "status": "PASS",
+  "checked_at_utc": "2026-11-17T14:19:20.759721+00:00",
+  "checks": {
+    "required_files_nonempty": true,
+    "concepts_4": true,
+    "questions_160_unique": true,
+    "misconceptions_12_unique": true,
+    "responses_6600_unique": true,
+    "correctness_distribution_exact": true,
+    "primary_misconception_distribution_exact": true,
+    "split_distribution_exact": true,
+    "valid_correctness_labels": true,
+    "valid_question_foreign_keys": true,
+    "concept_foreign_keys": true,
+    "misconception_foreign_keys": true,
+    "all_synthetic": true,
+    "human_review_pending": true,
+    "annotator_fields_empty": true,
+    "version_consistent": true
+  },
+  "details": {
+    "missing_files": [],
+    "rows": {
+      "concepts": 4,
+      "questions": 160,
+      "misconceptions": 12,
+      "responses": 6600
+    },
+    "correctness_distribution": {
+      "incorrect": 2400,
+      "partially_correct": 2400,
+      "insufficient_evidence": 600,
+      "correct": 600,
+      "off_topic": 600
+    },
+    "split_distribution": {
+      "train": 4620,
+      "validation": 990,
+      "test_unseen_questions": 990
+    }
+  }
+}

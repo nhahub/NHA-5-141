@@ -1,0 +1,16 @@
+{
+  "model_file": "diagnosis_gate_candidate.joblib",
+  "candidate_id": "linear_svc__question_answer__balanced",
+  "threshold": 0.9675421887000231,
+  "score_name": "probability_diagnosed_single",
+  "rule": "probability >= 0.967542188700 => diagnosed_single; otherwise => unclassified_error",
+  "required_inputs": [
+    "question_text",
+    "student_answer"
+  ],
+  "outputs": [
+    "diagnosed_single",
+    "unclassified_error"
+  ],
+  "production_approved": false
+}

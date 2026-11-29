@@ -1,0 +1,67 @@
+{
+  "rows": 720,
+  "overall_metrics": {
+    "n": 720,
+    "accuracy": 0.9097222222222222,
+    "macro_f1": 0.8614462289985938,
+    "balanced_accuracy": 0.8194444444444444,
+    "diagnosed_single_precision": 0.8925619834710744,
+    "diagnosed_single_recall": 1.0,
+    "diagnosed_single_f1": 0.9432314410480349,
+    "diagnosed_single_support": 540,
+    "unclassified_error_precision": 1.0,
+    "unclassified_error_recall": 0.6388888888888888,
+    "unclassified_error_f1": 0.7796610169491526,
+    "unclassified_error_support": 180
+  },
+  "confusion_matrix_labels_order": [
+    "diagnosed_single",
+    "unclassified_error"
+  ],
+  "confusion_matrix": [
+    [
+      540,
+      0
+    ],
+    [
+      65,
+      115
+    ]
+  ],
+  "classification_report": {
+    "diagnosed_single": {
+      "precision": 0.8925619834710744,
+      "recall": 1.0,
+      "f1-score": 0.9432314410480349,
+      "support": 540.0
+    },
+    "unclassified_error": {
+      "precision": 1.0,
+      "recall": 0.6388888888888888,
+      "f1-score": 0.7796610169491526,
+      "support": 180.0
+    },
+    "accuracy": 0.9097222222222222,
+    "macro avg": {
+      "precision": 0.9462809917355373,
+      "recall": 0.8194444444444444,
+      "f1-score": 0.8614462289985938,
+      "support": 720.0
+    },
+    "weighted avg": {
+      "precision": 0.9194214876033058,
+      "recall": 0.9097222222222222,
+      "f1-score": 0.9023388350233144,
+      "support": 720.0
+    }
+  },
+  "misclassified_rows": 65,
+  "group_metric_files": {
+    "fold": "detailed_metrics_by_fold.csv",
+    "template_id": "detailed_metrics_by_template.csv",
+    "concept_id": "detailed_metrics_by_concept.csv",
+    "correctness_label": "detailed_metrics_by_correctness.csv"
+  },
+  "error_examples_file": "detailed_misclassified_examples.csv",
+  "interpretation_note": "This analyzes the existing out-of-fold predictions; it does not retrain or modify any model or source data."
+}

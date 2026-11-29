@@ -1,0 +1,82 @@
+﻿# Python environments and caches
+.venv/
+.venv*/
+venv/
+**/__pycache__/
+**/.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+
+# Node / React
+**/node_modules/
+**/dist/
+**/.vite/
+npm-debug.log*
+
+# Secrets and environment files
+.env
+.env.*
+**/.env
+**/.env.*
+.env.txt
+**/.env.txt
+
+# Allow safe templates only
+!.env.example
+!**/.env.example
+
+# Local runtime database and logs
+artifacts/api_runtime/
+**/api_runtime/
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# Archives and backups
+/archive/
+/backups/
+/backup_before_gemini/
+/_backup_*/
+**/*backup*
+**/*.bak*
+
+# Old source copies
+*.original.py
+*.pre_security_fix.py
+
+# Historical UI copy
+/artifacts/follow_up_v0_1_backup/
+
+# Private review files
+/review_artifacts/
+
+# Local editor files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Session and pilot records - excluded pending data provenance review
+/artifacts/adaptive_learning_progression_v0_3_3_20261118_005417/progression_session_records_draft.jsonl
+/artifacts/adaptive_learning_progression_v0_3_3_20261118_005417/reviewer_progression_confirmation_queue.csv
+
+/artifacts/adaptive_learning_sessions_v0_3_2_20261118_001002/followup_responses_template.csv
+/artifacts/adaptive_learning_sessions_v0_3_2_20261118_001002/reviewer_followup_assessment_queue.csv
+/artifacts/adaptive_learning_sessions_v0_3_2_20261118_001002/session_records.jsonl
+/artifacts/adaptive_learning_sessions_v0_3_2_20261118_001002/student_session_queue.csv
+
+/artifacts/followup_evaluation_v0_3_2_20261118_004051/reviewer_confirmation_queue.csv
+/artifacts/followup_evaluation_v0_3_2_20261118_004051/session_records_updated_draft.jsonl
+
+/followup_pilot_assessment_report_v0_3_2.json
+/followup_pilot_assessment_v0_3_2.csv
+/followup_pilot_assessment_v0_3_2_with_responses.csv
+
+# Duplicate source copies not required by the current entry point
+/main_gemini_primary_v043_candidate (3).py
+/backend/main (2).py
+/backend/core/gemini_service_semantic_validation_candidate_v0_4_1 (1).py

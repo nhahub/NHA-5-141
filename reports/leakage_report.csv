@@ -1,0 +1,9 @@
+﻿check,result
+question_ids_disjoint_across_splits,PASS
+all_responses_follow_question_split,PASS
+student_ids_disjoint_across_splits,PASS
+response_ids_unique,PASS
+no_cross_split_answer_duplicates,PASS
+shared_template_families_not_split_specific,PASS
+template_families_not_one_to_one_with_labels,PASS
+no_target_columns_as_model_input_fields,PASS

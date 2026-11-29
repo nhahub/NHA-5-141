@@ -1,0 +1,15 @@
+{
+  "audit": "audit_near_duplicates",
+  "dataset_version": "0.3.0",
+  "status": "PASS",
+  "checked_at_utc": "2026-11-24T12:14:52.389946+00:00",
+  "checks": {
+    "all_cross_split_pairs_checked": true,
+    "no_pair_at_or_above_threshold": true
+  },
+  "details": {
+    "threshold_percent": 90,
+    "cross_split_pairs_checked": 10127700,
+    "near_duplicate_pairs": 0
+  }
+}

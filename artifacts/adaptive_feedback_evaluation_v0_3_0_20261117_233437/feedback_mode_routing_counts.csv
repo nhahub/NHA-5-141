@@ -1,0 +1,8 @@
+﻿pipeline_status,feedback_mode,rows
+abstained_by_diagnosis_gate,diagnostic_clarification,181
+abstained_by_misconception_confidence,misconception_confidence_clarification,4
+abstained_insufficient_evidence,request_elaboration,90
+diagnosed,partial_credit_targeted_remediation,267
+diagnosed,targeted_misconception_remediation,268
+no_misconception_for_correct_answer,positive_reinforcement,90
+off_topic,rephrase_and_redirect,90

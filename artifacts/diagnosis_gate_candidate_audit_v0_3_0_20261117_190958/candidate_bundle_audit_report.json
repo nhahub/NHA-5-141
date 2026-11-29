@@ -1,0 +1,199 @@
+{
+  "status": "PASS",
+  "task": "read_only_diagnosis_gate_candidate_bundle_audit",
+  "candidate_dir": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\diagnosis_gate_candidate_v0_3_0_20261117_190356",
+  "audit_dir": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\diagnosis_gate_candidate_audit_v0_3_0_20261117_190958",
+  "candidate_id": "linear_svc__question_answer__balanced",
+  "threshold": 0.9675421887000231,
+  "checks": {
+    "candidate_id_matches": true,
+    "production_not_approved": true,
+    "threshold_consistent": true,
+    "feature_contract_question_answer_only": true,
+    "train_only_fit_recorded": true,
+    "user_approval_assumption_recorded": true,
+    "probability_interface_available": true,
+    "class_labels_match": true,
+    "source_data_hashes_match": true,
+    "expected_split_sizes": true,
+    "source_review_status_preserved": true,
+    "validation_metrics_reproduced": true,
+    "test_metrics_reproduced": true,
+    "saved_prediction_csvs_reproduced": true
+  },
+  "source_hashes": {
+    "misconception_diagnosis": {
+      "exists": true,
+      "matches_candidate_hash": true,
+      "current_sha256": "90313b0eaf24ca1dc984f6674153c0ef95639f2e3e59ceed3b88f23838352aff",
+      "candidate_sha256": "90313b0eaf24ca1dc984f6674153c0ef95639f2e3e59ceed3b88f23838352aff"
+    },
+    "questions": {
+      "exists": true,
+      "matches_candidate_hash": true,
+      "current_sha256": "1d906e627f588459a940a0890e6ee13d980a750b430d2df6524e1f8d61dfa741",
+      "candidate_sha256": "1d906e627f588459a940a0890e6ee13d980a750b430d2df6524e1f8d61dfa741"
+    },
+    "concepts": {
+      "exists": true,
+      "matches_candidate_hash": true,
+      "current_sha256": "a944c09706290d121d3e0224f90e99a9045b740be8991b962337ecaa433d0087",
+      "candidate_sha256": "a944c09706290d121d3e0224f90e99a9045b740be8991b962337ecaa433d0087"
+    },
+    "responses_master": {
+      "exists": true,
+      "matches_candidate_hash": true,
+      "current_sha256": "a4867706ba3c092371160017460f834d48f4a34b3088a684cb4a19c78fc9d98b",
+      "candidate_sha256": "a4867706ba3c092371160017460f834d48f4a34b3088a684cb4a19c78fc9d98b"
+    }
+  },
+  "prediction_csv_replay_checks": {
+    "validation_predictions.csv": true,
+    "test_predictions_exploratory.csv": true
+  },
+  "input_summary": {
+    "diagnosis_rows": 4800,
+    "unique_templates": 10,
+    "template_row_counts": {
+      "CASE_STATEMENT_V1": 480,
+      "CONCLUSION_V1": 480,
+      "EXPLANATION_V1": 480,
+      "INTERPRETATION_V1": 480,
+      "KEY_IDEA_V1": 480,
+      "MAIN_POINT_V1": 480,
+      "PRINCIPLE_V1": 480,
+      "REASONING_V1": 480,
+      "RULE_V1": 480,
+      "SUMMARY_V1": 480
+    },
+    "status_distribution": {
+      "diagnosed_single": 3600,
+      "unclassified_error": 1200
+    },
+    "split_distribution": {
+      "train": 3360,
+      "validation": 720,
+      "test_unseen_questions": 720
+    },
+    "response_origin_distribution": {
+      "synthetic_procedural": 6600
+    },
+    "source_review_status_distribution": {
+      "pending_human_review": 6600
+    },
+    "template_id_used_as_feature": false
+  },
+  "validation_replay_metrics": {
+    "rows": 720,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "balanced_accuracy": 1.0,
+    "diagnosed_single_recall": 1.0,
+    "unclassified_error_recall": 1.0,
+    "classification_report": {
+      "diagnosed_single": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 540.0
+      },
+      "unclassified_error": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 180.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 720.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 720.0
+      }
+    },
+    "confusion_matrix_labels": [
+      "diagnosed_single",
+      "unclassified_error"
+    ],
+    "confusion_matrix": [
+      [
+        540,
+        0
+      ],
+      [
+        0,
+        180
+      ]
+    ]
+  },
+  "test_replay_metrics_exploratory": {
+    "rows": 720,
+    "accuracy": 0.9986111111111111,
+    "macro_f1": 0.9981515664190963,
+    "weighted_f1": 0.9986123911798911,
+    "balanced_accuracy": 0.999074074074074,
+    "diagnosed_single_recall": 0.9981481481481481,
+    "unclassified_error_recall": 1.0,
+    "classification_report": {
+      "diagnosed_single": {
+        "precision": 1.0,
+        "recall": 0.9981481481481481,
+        "f1-score": 0.9990732159406858,
+        "support": 540.0
+      },
+      "unclassified_error": {
+        "precision": 0.994475138121547,
+        "recall": 1.0,
+        "f1-score": 0.997229916897507,
+        "support": 180.0
+      },
+      "accuracy": 0.9986111111111111,
+      "macro avg": {
+        "precision": 0.9972375690607735,
+        "recall": 0.999074074074074,
+        "f1-score": 0.9981515664190963,
+        "support": 720.0
+      },
+      "weighted avg": {
+        "precision": 0.9986187845303868,
+        "recall": 0.9986111111111111,
+        "f1-score": 0.9986123911798911,
+        "support": 720.0
+      }
+    },
+    "confusion_matrix_labels": [
+      "diagnosed_single",
+      "unclassified_error"
+    ],
+    "confusion_matrix": [
+      [
+        539,
+        1
+      ],
+      [
+        0,
+        180
+      ]
+    ]
+  },
+  "model_file_sha256": "f342228632f42459980a7414509c4eacdd07385e23b41fe408c7efd55ad9d9e4",
+  "project_review_assumption": {
+    "user_directed_approval_assumption_recorded": true,
+    "source_review_status_preserved": {
+      "pending_human_review": 6600
+    }
+  },
+  "limitations": [
+    "This is an artifact integrity and inference replay audit, not a new independent model evaluation.",
+    "The existing validation and test sets have already been used in prior model selection and exploratory analysis.",
+    "Source responses remain synthetic_procedural and source review_status remains pending_human_review.",
+    "A fresh independent, locked evaluation set is required before production approval."
+  ]
+}

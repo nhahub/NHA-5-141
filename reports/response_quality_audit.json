@@ -1,0 +1,117 @@
+{
+  "audit": "audit_response_quality",
+  "dataset_version": "0.3.0",
+  "status": "PASS",
+  "checked_at_utc": "2026-11-24T12:15:01.396508+00:00",
+  "checks": {
+    "no_leading_or_trailing_whitespace": true,
+    "no_repeated_spaces": true,
+    "no_joined_camel_case_words": true,
+    "no_missing_sentence_spaces": true,
+    "no_repeated_terminal_punctuation": true,
+    "no_space_before_punctuation": true,
+    "no_placeholders": true,
+    "all_answers_nonempty": true,
+    "all_answers_start_uppercase": true,
+    "answers_unique": true,
+    "shared_style_family_across_all_classes": true,
+    "style_family_balanced_within_each_class": true
+  },
+  "details": {
+    "rows_checked": 6600,
+    "word_count_by_class": {
+      "correct": {
+        "min": 63,
+        "median": 76.0,
+        "mean": 76.58,
+        "max": 91
+      },
+      "incorrect": {
+        "min": 48,
+        "median": 84.0,
+        "mean": 78.33,
+        "max": 100
+      },
+      "insufficient_evidence": {
+        "min": 64,
+        "median": 77.0,
+        "mean": 76.62,
+        "max": 92
+      },
+      "off_topic": {
+        "min": 65,
+        "median": 74.0,
+        "mean": 73.94,
+        "max": 82
+      },
+      "partially_correct": {
+        "min": 48,
+        "median": 85.0,
+        "mean": 80.13,
+        "max": 106
+      }
+    },
+    "template_family_by_class": {
+      "correct": {
+        "case_statement": 60,
+        "conclusion": 60,
+        "explanation": 60,
+        "interpretation": 60,
+        "key_idea": 60,
+        "main_point": 60,
+        "principle": 60,
+        "reasoning": 60,
+        "rule": 60,
+        "summary": 60
+      },
+      "incorrect": {
+        "case_statement": 240,
+        "conclusion": 240,
+        "explanation": 240,
+        "interpretation": 240,
+        "key_idea": 240,
+        "main_point": 240,
+        "principle": 240,
+        "reasoning": 240,
+        "rule": 240,
+        "summary": 240
+      },
+      "insufficient_evidence": {
+        "case_statement": 60,
+        "conclusion": 60,
+        "explanation": 60,
+        "interpretation": 60,
+        "key_idea": 60,
+        "main_point": 60,
+        "principle": 60,
+        "reasoning": 60,
+        "rule": 60,
+        "summary": 60
+      },
+      "off_topic": {
+        "case_statement": 60,
+        "conclusion": 60,
+        "explanation": 60,
+        "interpretation": 60,
+        "key_idea": 60,
+        "main_point": 60,
+        "principle": 60,
+        "reasoning": 60,
+        "rule": 60,
+        "summary": 60
+      },
+      "partially_correct": {
+        "case_statement": 240,
+        "conclusion": 240,
+        "explanation": 240,
+        "interpretation": 240,
+        "key_idea": 240,
+        "main_point": 240,
+        "principle": 240,
+        "reasoning": 240,
+        "rule": 240,
+        "summary": 240
+      }
+    }
+  }
+}

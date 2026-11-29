@@ -1,0 +1,13 @@
+{
+  "audit": "audit_question_alignment",
+  "dataset_version": "0.3.0",
+  "status": "PASS",
+  "checked_at_utc": "2026-11-24T12:14:55.699128+00:00",
+  "checks": {
+    "all_6600_response_question_links_valid": true,
+    "rows_checked": 6600
+  },
+  "details": {
+    "failures": 0
+  }
+}

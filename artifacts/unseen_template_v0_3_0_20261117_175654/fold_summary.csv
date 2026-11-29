@@ -1,0 +1,11 @@
+﻿fold,task,model,training_source,input_variant,class_weight,training_rows,validation_rows,test_rows,validation_macro_f1,validation_accuracy,test_accuracy,test_macro_f1,test_weighted_f1,test_balanced_accuracy,test_majority_accuracy
+fold_1,correctness,logistic_regression,train_full_unweighted,answer_only,none,2728,176,220,1.0,1.0,0.990909090909091,0.9870045484080571,0.9907259731821134,0.9800000000000001,0.36363636363636365
+fold_1,misconception,logistic_regression,misconception_training_train_templates_only,answer_only,none,1488,96,120,1.0,1.0,1.0,1.0,1.0,1.0,0.08333333333333333
+fold_2,correctness,logistic_regression,train_full_unweighted,answer_only,none,2728,176,176,1.0,1.0,0.9829545454545454,0.9747301921558303,0.9822680609729834,0.9625,0.36363636363636365
+fold_2,misconception,logistic_regression,misconception_training_train_templates_only,answer_only,none,1488,96,96,1.0,1.0,1.0,1.0,1.0,1.0,0.08333333333333333
+fold_3,correctness,logistic_regression,train_full_unweighted,answer_only,none,2772,220,220,1.0,1.0,0.9863636363636363,0.9801028021886917,0.9859362988197344,0.97,0.36363636363636365
+fold_3,misconception,logistic_regression,misconception_training_train_templates_only,answer_only,none,1512,120,120,1.0,1.0,1.0,1.0,1.0,1.0,0.08333333333333333
+fold_4,correctness,logistic_regression,train_full_unweighted,answer_only,none,2816,242,176,1.0,1.0,0.9772727272727273,0.9774314574314573,0.9771481044208318,0.96875,0.36363636363636365
+fold_4,misconception,logistic_regression,misconception_training_train_templates_only,answer_only,none,1536,132,96,1.0,1.0,1.0,1.0,1.0,1.0,0.08333333333333333
+fold_5,correctness,logistic_regression,train_full_unweighted,answer_only,none,2816,176,198,1.0,1.0,0.9646464646464646,0.942200328407225,0.9612214094972715,0.9222222222222222,0.37373737373737376
+fold_5,misconception,logistic_regression,misconception_training_train_templates_only,answer_only,none,1536,96,108,1.0,1.0,1.0,1.0,1.0,1.0,0.08333333333333333

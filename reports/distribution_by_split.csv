@@ -1,0 +1,16 @@
+﻿split,correctness_label,count
+test_unseen_questions,correct,90
+test_unseen_questions,incorrect,362
+test_unseen_questions,insufficient_evidence,90
+test_unseen_questions,off_topic,90
+test_unseen_questions,partially_correct,358
+train,correct,420
+train,incorrect,1680
+train,insufficient_evidence,420
+train,off_topic,420
+train,partially_correct,1680
+validation,correct,90
+validation,incorrect,358
+validation,insufficient_evidence,90
+validation,off_topic,90
+validation,partially_correct,362

@@ -1,0 +1,13 @@
+﻿candidate_id,model,input_variant,class_weight,training_rows,validation_rows,validation_accuracy,validation_macro_f1,validation_weighted_f1,validation_balanced_accuracy
+linear_svc__answer_only__balanced,linear_svc,answer_only,balanced,3360,720,1.0,1.0,1.0,1.0
+linear_svc__answer_only__none,linear_svc,answer_only,none,3360,720,1.0,1.0,1.0,1.0
+linear_svc__question_answer__balanced,linear_svc,question_answer,balanced,3360,720,1.0,1.0,1.0,1.0
+linear_svc__question_answer__none,linear_svc,question_answer,none,3360,720,1.0,1.0,1.0,1.0
+linear_svc__question_concept_answer__balanced,linear_svc,question_concept_answer,balanced,3360,720,1.0,1.0,1.0,1.0
+linear_svc__question_concept_answer__none,linear_svc,question_concept_answer,none,3360,720,1.0,1.0,1.0,1.0
+logistic_regression__answer_only__balanced,logistic_regression,answer_only,balanced,3360,720,1.0,1.0,1.0,1.0
+logistic_regression__answer_only__none,logistic_regression,answer_only,none,3360,720,1.0,1.0,1.0,1.0
+logistic_regression__question_answer__balanced,logistic_regression,question_answer,balanced,3360,720,1.0,1.0,1.0,1.0
+logistic_regression__question_answer__none,logistic_regression,question_answer,none,3360,720,1.0,1.0,1.0,1.0
+logistic_regression__question_concept_answer__balanced,logistic_regression,question_concept_answer,balanced,3360,720,1.0,1.0,1.0,1.0
+logistic_regression__question_concept_answer__none,logistic_regression,question_concept_answer,none,3360,720,1.0,1.0,1.0,1.0

@@ -1,0 +1,18 @@
+{
+  "audit": "audit_input_reconstruction",
+  "dataset_version": "0.3.0",
+  "status": "PASS",
+  "checked_at_utc": "2026-11-24T12:14:31.791300+00:00",
+  "checks": {
+    "answer_only_exact": true,
+    "question_answer_exact": true,
+    "question_concept_answer_exact": true,
+    "no_target_field_directly_substituted": true,
+    "rows_checked": 19800
+  },
+  "details": {
+    "mismatches": 0,
+    "leaks": 0,
+    "examples": []
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "status": "PASS",
+  "task": "build_single_global_calibrated_diagnosis_gate_candidate",
+  "output_dir": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\diagnosis_gate_candidate_v0_3_0_20261117_190356",
+  "model_file": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\diagnosis_gate_candidate_v0_3_0_20261117_190356\\diagnosis_gate_candidate.joblib",
+  "candidate_id": "linear_svc__question_answer__balanced",
+  "global_threshold": 0.9675421887000231,
+  "threshold_rule": "probability_diagnosed_single >= 0.967542188700 => diagnosed_single; otherwise unclassified_error",
+  "fit_rows": 3360,
+  "split_rows": {
+    "train": 3360,
+    "validation": 720,
+    "test": 720
+  },
+  "split_class_distributions": {
+    "train": {
+      "diagnosed_single": 2520,
+      "unclassified_error": 840
+    },
+    "validation": {
+      "diagnosed_single": 540,
+      "unclassified_error": 180
+    },
+    "test": {
+      "diagnosed_single": 540,
+      "unclassified_error": 180
+    }
+  },
+  "validation_metrics_fixed_threshold": {
+    "rows": 720,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "balanced_accuracy": 1.0,
+    "classification_report": {
+      "diagnosed_single": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 540.0
+      },
+      "unclassified_error": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 180.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 720.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 720.0
+      }
+    },
+    "confusion_matrix_labels": [
+      "diagnosed_single",
+      "unclassified_error"
+    ],
+    "confusion_matrix": [
+      [
+        540,
+        0
+      ],
+      [
+        0,
+        180
+      ]
+    ]
+  },
+  "test_metrics_fixed_threshold_exploratory": {
+    "rows": 720,
+    "accuracy": 0.9986111111111111,
+    "macro_f1": 0.9981515664190963,
+    "weighted_f1": 0.9986123911798911,
+    "balanced_accuracy": 0.999074074074074,
+    "classification_report": {
+      "diagnosed_single": {
+        "precision": 1.0,
+        "recall": 0.9981481481481481,
+        "f1-score": 0.9990732159406858,
+        "support": 540.0
+      },
+      "unclassified_error": {
+        "precision": 0.994475138121547,
+        "recall": 1.0,
+        "f1-score": 0.997229916897507,
+        "support": 180.0
+      },
+      "accuracy": 0.9986111111111111,
+      "macro avg": {
+        "precision": 0.9972375690607735,
+        "recall": 0.999074074074074,
+        "f1-score": 0.9981515664190963,
+        "support": 720.0
+      },
+      "weighted avg": {
+        "precision": 0.9986187845303868,
+        "recall": 0.9986111111111111,
+        "f1-score": 0.9986123911798911,
+        "support": 720.0
+      }
+    },
+    "confusion_matrix_labels": [
+      "diagnosed_single",
+      "unclassified_error"
+    ],
+    "confusion_matrix": [
+      [
+        539,
+        1
+      ],
+      [
+        0,
+        180
+      ]
+    ]
+  },
+  "validation_and_test_used_for_fit": false,
+  "threshold_changed_or_retuned": false,
+  "source_data_changed": false,
+  "original_gate_model_changed": false,
+  "candidate_bundle_saved": true,
+  "production_approved": false,
+  "user_approval_assumption_recorded": true,
+  "source_review_status_preserved": {
+    "pending_human_review": 6600
+  },
+  "input_summary": {
+    "diagnosis_rows": 4800,
+    "unique_templates": 10,
+    "template_row_counts": {
+      "CASE_STATEMENT_V1": 480,
+      "CONCLUSION_V1": 480,
+      "EXPLANATION_V1": 480,
+      "INTERPRETATION_V1": 480,
+      "KEY_IDEA_V1": 480,
+      "MAIN_POINT_V1": 480,
+      "PRINCIPLE_V1": 480,
+      "REASONING_V1": 480,
+      "RULE_V1": 480,
+      "SUMMARY_V1": 480
+    },
+    "status_distribution": {
+      "diagnosed_single": 3600,
+      "unclassified_error": 1200
+    },
+    "split_distribution": {
+      "train": 3360,
+      "validation": 720,
+      "test_unseen_questions": 720
+    },
+    "response_origin_distribution": {
+      "synthetic_procedural": 6600
+    },
+    "source_review_status_distribution": {
+      "pending_human_review": 6600
+    },
+    "template_id_used_as_feature": false
+  },
+  "limitations": [
+    "The selected global threshold was chosen on pooled validation outputs in the preceding experiment; validation metrics here are not an independent estimate.",
+    "The test responses have already been inspected in earlier project analyses; this test report is exploratory, not a fresh blind final test.",
+    "All source responses are synthetic_procedural; results do not establish generalization to real student responses.",
+    "A fresh independently collected and held-out evaluation set is required before claiming external validity or production readiness.",
+    "Calibrated probabilities and the threshold may shift when the final model is trained on all TRAIN rows rather than outer-fold subsets; inspect these diagnostics and revalidate on new data."
+  ]
+}

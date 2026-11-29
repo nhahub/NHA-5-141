@@ -1,0 +1,3 @@
+﻿correctness_label,n,accuracy,macro_f1,balanced_accuracy,diagnosed_single_precision,diagnosed_single_recall,diagnosed_single_f1,diagnosed_single_support,unclassified_error_precision,unclassified_error_recall,unclassified_error_f1,unclassified_error_support
+incorrect,362,0.8204419889502762,0.6640251302919968,0.6388888888888888,0.8071216617210683,1.0,0.8932676518883416,272,1.0,0.2777777777777778,0.43478260869565216,90
+partially_correct,358,1.0,1.0,1.0,1.0,1.0,1.0,268,1.0,1.0,1.0,90

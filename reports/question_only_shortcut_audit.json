@@ -1,0 +1,151 @@
+{
+  "audit": "question_only_shortcut_check",
+  "dataset_version": "0.3.0",
+  "status": "PASS",
+  "checked_at_utc": "2026-11-17T14:32:01.042657+00:00",
+  "checks": {
+    "question_only_model_executed": true,
+    "unseen_question_evaluation_per_concept": true,
+    "accuracy_not_suspiciously_above_majority": true
+  },
+  "details": {
+    "overall": {
+      "accuracy": 0.3592592592592593,
+      "macro_f1": 0.3067421987662751,
+      "majority_baseline": 0.3333333333333333,
+      "chance_reference": 0.3333333333333333,
+      "test_rows": 540
+    },
+    "per_concept": {
+      "GD_01": {
+        "train_rows": 630,
+        "test_rows": 135,
+        "train_question_ids": 28,
+        "test_question_ids": 6,
+        "accuracy": 0.37777777777777777,
+        "macro_f1": 0.36117208701478365,
+        "majority_baseline": 0.3333333333333333,
+        "chance_reference": 0.3333333333333333,
+        "labels": [
+          "GD_M01_HIGH_LR_ALWAYS_BETTER",
+          "GD_M02_GRADIENT_DIRECTION_CONFUSION",
+          "GD_M03_LR_EPOCHS_CONFUSION"
+        ],
+        "confusion_matrix": [
+          [
+            18,
+            7,
+            20
+          ],
+          [
+            16,
+            8,
+            21
+          ],
+          [
+            10,
+            10,
+            25
+          ]
+        ]
+      },
+      "OG_01": {
+        "train_rows": 630,
+        "test_rows": 135,
+        "train_question_ids": 28,
+        "test_question_ids": 6,
+        "accuracy": 0.362962962962963,
+        "macro_f1": 0.2867922449878828,
+        "majority_baseline": 0.3333333333333333,
+        "chance_reference": 0.3333333333333333,
+        "labels": [
+          "OG_M01_TRAIN_SCORE_GUARANTEES_GENERALIZATION",
+          "OG_M02_COMPLEXITY_ALWAYS_BETTER",
+          "OG_M03_OVERFIT_UNDERFIT_REVERSED"
+        ],
+        "confusion_matrix": [
+          [
+            31,
+            14,
+            0
+          ],
+          [
+            27,
+            18,
+            0
+          ],
+          [
+            33,
+            12,
+            0
+          ]
+        ]
+      },
+      "RC_01": {
+        "train_rows": 630,
+        "test_rows": 135,
+        "train_question_ids": 28,
+        "test_question_ids": 6,
+        "accuracy": 0.34074074074074073,
+        "macro_f1": 0.29600351339481773,
+        "majority_baseline": 0.3333333333333333,
+        "chance_reference": 0.3333333333333333,
+        "labels": [
+          "RC_M01_TARGET_TYPE_REVERSAL",
+          "RC_M02_LOGISTIC_NAME_CONFUSION",
+          "RC_M03_FIXED_THRESHOLD_ALWAYS_OPTIMAL"
+        ],
+        "confusion_matrix": [
+          [
+            8,
+            6,
+            31
+          ],
+          [
+            9,
+            6,
+            30
+          ],
+          [
+            4,
+            9,
+            32
+          ]
+        ]
+      },
+      "TV_01": {
+        "train_rows": 630,
+        "test_rows": 135,
+        "train_question_ids": 28,
+        "test_question_ids": 6,
+        "accuracy": 0.35555555555555557,
+        "macro_f1": 0.2830009496676163,
+        "majority_baseline": 0.3333333333333333,
+        "chance_reference": 0.3333333333333333,
+        "labels": [
+          "TV_M01_VALIDATION_FITS_WEIGHTS",
+          "TV_M02_TEST_SET_TUNING",
+          "TV_M03_SPLITS_INTERCHANGEABLE"
+        ],
+        "confusion_matrix": [
+          [
+            28,
+            17,
+            0
+          ],
+          [
+            25,
+            20,
+            0
+          ],
+          [
+            19,
+            26,
+            0
+          ]
+        ]
+      }
+    },
+    "suspicious_shortcut_signal": false
+  }
+}

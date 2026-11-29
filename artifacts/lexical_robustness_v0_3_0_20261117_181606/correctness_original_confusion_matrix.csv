@@ -1,0 +1,6 @@
+﻿actual\predicted,correct,partially_correct,incorrect,insufficient_evidence,off_topic
+correct,90,0,0,0,0
+partially_correct,0,358,0,0,0
+incorrect,0,0,362,0,0
+insufficient_evidence,0,0,0,90,0
+off_topic,0,0,0,0,90

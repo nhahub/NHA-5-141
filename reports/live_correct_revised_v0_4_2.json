@@ -1,0 +1,72 @@
+{
+  "artifact": "Adaptive Tutor AI - Revised Correct Answer Test",
+  "version": "0.4.2",
+  "created_at_utc": "2026-11-22T21:27:50.064513+00:00",
+  "test_type": "synthetic_live_evaluation",
+  "case": {
+    "case_id": "RC_LIVE_01_CORRECT_REVISED",
+    "category": "correct_understanding",
+    "answer": "Classification predicts a category or class, while regression predicts a measured numerical quantity. Numeric values such as 0 and 1 may represent category labels and do not automatically make the target continuous. Logistic Regression is commonly used for classification. It estimates the probability of a class rather than predicting a continuous target measurement. A classification threshold converts this probability into a predicted class. Changing the threshold can change the predicted labels without changing the underlying probability scores. The threshold should be justified according to the task requirements and the relative costs of false positives and false negatives.",
+    "result": {
+      "available": true,
+      "status": "completed",
+      "correctness": "correct",
+      "key_points": [
+        {
+          "index": 1,
+          "expected_key_point": "Logistic Regression is commonly used for classification and estimates class probabilities rather than a continuous target measurement.",
+          "status": "covered",
+          "evidence_quote": "It estimates the probability of a class rather than predicting a continuous target measurement."
+        },
+        {
+          "index": 2,
+          "expected_key_point": "A classification decision rule maps a probability or score to a predicted class using a selected threshold.",
+          "status": "covered",
+          "evidence_quote": "A classification threshold converts this probability into a predicted class."
+        },
+        {
+          "index": 3,
+          "expected_key_point": "Changing a decision threshold can change predicted labels without changing the model's underlying probability scores.",
+          "status": "covered",
+          "evidence_quote": "Changing the threshold can change the predicted labels without changing the underlying probability scores."
+        },
+        {
+          "index": 4,
+          "expected_key_point": "Regression predicts a measured numerical quantity, whereas classification predicts a category or class.",
+          "status": "covered",
+          "evidence_quote": "Classification predicts a category or class, while regression predicts a measured numerical quantity."
+        },
+        {
+          "index": 5,
+          "expected_key_point": "Numeric storage does not make a target continuous; values such as 0 and 1 may be codes for categories.",
+          "status": "covered",
+          "evidence_quote": "Numeric values such as 0 and 1 may represent category labels and do not automatically make the target continuous."
+        }
+      ],
+      "key_points_coverage": 1.0,
+      "misconception_ids": [],
+      "misconception_candidates": [],
+      "evidence": [],
+      "confidence": 1.0,
+      "feedback": "Your answer is excellent. You correctly distinguished between regression and classification based on the nature of the target variable, accurately described the role of Logistic Regression in estimating class probabilities, and provided a sound justification for selecting classification thresholds based on task requirements and error costs.",
+      "recommended_action": "proceed_to_next_topic_pending_policy",
+      "diagnosis_validation_status": "no_candidate",
+      "assessment_source": "gemini",
+      "borderline_assessment": {
+        "status": "no_borderline_match",
+        "misconception_ids": [],
+        "evidence": [],
+        "reason": "No supplied borderline condition was supported by the answer."
+      },
+      "execution_stage": "completed",
+      "execution_error_type": null,
+      "execution_http_status": null,
+      "execution_retryability": "unknown",
+      "execution_error_message": null
+    },
+    "api_request_attempts": 2,
+    "elapsed_seconds": 8.83,
+    "sme_approval": "pending_sme_review",
+    "mastery_update": false
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "task": "followup_evaluation_and_session_routing_v0_3_2",
+  "assessment_mode": "ai_draft",
+  "created_at_local": "2026-11-18T00:40:51.325187+02:00",
+  "session_dir": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\adaptive_learning_sessions_v0_3_2_20261118_001002",
+  "assessment_csv": "C:\\Users\\ec\\Desktop\\f_project_depi\\followup_pilot_assessment_v0_3_2_with_responses.csv",
+  "output_dir": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\followup_evaluation_v0_3_2_20261118_004051",
+  "summary": {
+    "session_records_total": 64,
+    "student_queue_total": 64,
+    "reviewer_queue_total": 64,
+    "assessments_processed": 5,
+    "decision_counts": {
+      "incorrect": 2,
+      "correct": 2,
+      "partially_correct": 1
+    },
+    "session_state_counts_in_output": {
+      "awaiting_reviewer_confirmation": 5
+    },
+    "pending_reviewer_confirmation": 5,
+    "human_reviewer_entered": 0,
+    "mastery_awarded": 0,
+    "mastery_status_all_not_established": true,
+    "source_session_records_changed": false,
+    "source_queues_changed": false,
+    "models_changed": false,
+    "thresholds_changed": false
+  },
+  "controls": {
+    "session_response_alignment_validated": true,
+    "duplicate_session_ids": 0,
+    "empty_followup_responses": 0,
+    "answer_key_not_copied_to_student_output": true,
+    "ai_draft_not_treated_as_human_approval": true,
+    "session_state_recommendation_written_to_output_draft": true,
+    "live_source_session_records_advanced": false,
+    "mastery_automatically_awarded": false,
+    "user_approval_assumption_recorded": true
+  },
+  "outputs": {
+    "results_csv": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\followup_evaluation_v0_3_2_20261118_004051\\followup_evaluation_results.csv",
+    "reviewer_confirmation_queue": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\followup_evaluation_v0_3_2_20261118_004051\\reviewer_confirmation_queue.csv",
+    "updated_session_records_draft": "C:\\Users\\ec\\Desktop\\f_project_depi\\artifacts\\followup_evaluation_v0_3_2_20261118_004051\\session_records_updated_draft.jsonl"
+  },
+  "limitations": [
+    "Assessment labels and rubric notes are supplied by the assessment CSV; this script validates and routes them but does not infer semantic correctness from raw text.",
+    "AI-assisted preliminary assessments remain pending reviewer confirmation; they are not human-approved decisions.",
+    "A single follow-up answer does not establish mastery; mastery_status remains not_assessed/not_established.",
+    "No model is loaded, trained, or used to score follow-up responses."
+  ]
+}

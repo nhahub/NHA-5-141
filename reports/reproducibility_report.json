@@ -1,0 +1,18 @@
+{
+  "audit": "check_reproducibility",
+  "dataset_version": "0.3.0",
+  "status": "PASS",
+  "checked_at_utc": "2026-11-17T14:53:53.176205+00:00",
+  "seed": 240517,
+  "checks": {
+    "same_data_file_set": true,
+    "all_generated_data_hashes_identical": true
+  },
+  "details": {
+    "files_compared": 19,
+    "missing_in_rebuild": [],
+    "extra_in_rebuild": [],
+    "changed_files": [],
+    "scope": "All files under data/; generated_at_utc in reports is intentionally excluded."
+  }
+}

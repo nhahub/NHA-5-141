@@ -1,0 +1,14 @@
+{
+  "audit": "audit_duplicates",
+  "dataset_version": "0.3.0",
+  "status": "PASS",
+  "checked_at_utc": "2026-11-24T12:14:24.648839+00:00",
+  "checks": {
+    "rows_checked": 6600,
+    "normalized_exact_duplicate_groups": 0,
+    "no_exact_or_normalized_duplicates": true
+  },
+  "details": {
+    "duplicate_groups": 0
+  }
+}

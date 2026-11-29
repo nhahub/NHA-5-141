@@ -1,0 +1,27 @@
+{
+  "audit": "audit_question_quality",
+  "dataset_version": "0.3.0",
+  "status": "PASS",
+  "checked_at_utc": "2026-11-24T12:14:58.405383+00:00",
+  "checks": {
+    "160_unique_questions": true,
+    "8_types_x_20_each": true,
+    "difficulty_10_20_10_per_concept": true,
+    "all_question_text_rules": true
+  },
+  "details": {
+    "rows_checked": 160,
+    "type_distribution": {
+      "definition": 20,
+      "application": 20,
+      "scenario_based": 20,
+      "concept_comparison": 20,
+      "debugging": 20,
+      "problem_solving": 20,
+      "result_interpretation": 20,
+      "statement_evaluation": 20
+    },
+    "issues": 0,
+    "issue_examples": []
+  }
+}
