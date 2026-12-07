@@ -4,7 +4,6 @@
 
 Diagnosing machine-learning misconceptions with a confidence-gated classifier, teacher review and rule-based adaptive practice
 
-Prepared by: Basmala
 
 Repository: github.com/basmalaazab/depi (branch `main`, commit `4507705`)
 
