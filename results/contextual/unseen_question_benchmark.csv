@@ -1,0 +1,4 @@
+model,unseen_question_accuracy,unseen_question_macro_f1,directions_evaluated
+LinearSVC_context,0.740487615523749,0.7017076594586567,2
+LogisticRegression_context,0.6695958836792507,0.5878747401432083,2
+RandomForest_context,0.4811940964163893,0.1983186021752124,2

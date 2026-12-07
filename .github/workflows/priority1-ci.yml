@@ -1,0 +1,33 @@
+name: Priority 1 CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [priority-1-context-validation]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install test and application dependencies
+        run: python -m pip install -r requirements.txt PyYAML
+      - name: Run complete test suite
+        run: python -m pytest -q
+      - name: Run context benchmark tests
+        run: python -m pytest research_v0_3/tests/test_context_benchmark.py -q
+      - name: Verify saved Priority 1 artifacts
+        run: python verify_priority1_artifacts.py
+

@@ -1,0 +1,64 @@
+{
+  "active_dataset": {
+    "file": "data/misconceptions.csv",
+    "rows": 696,
+    "base_id_groups": 270,
+    "concepts": 8,
+    "questions": 18,
+    "labels": 10,
+    "empty_required_values": {
+      "base_id": 0,
+      "concept": 0,
+      "question_id": 0,
+      "question": 0,
+      "correct_answer": 0,
+      "student_answer": 0,
+      "label": 0,
+      "source": 0
+    },
+    "duplicates": {
+      "exact_rows": 0,
+      "question_answer_rows": 0,
+      "same_answer_on_multiple_questions": 0,
+      "duplicate_prompts_within_question_id": 0,
+      "same_prompt_across_question_ids": 0,
+      "same_question_answer_with_conflicting_labels": 0,
+      "question_ids_with_multiple_answer_keys": 0,
+      "misconception_label_concept_mismatches": 0,
+      "cross_question_char_tfidf_similarity_at_least_0_90": 0
+    },
+    "misconception_label_concept_mismatches": [],
+    "base_group_contract_violations": 0,
+    "source_provenance": [
+      {
+        "source": "augmented",
+        "rows": 426,
+        "base_groups": 162,
+        "labels": 10,
+        "concepts": 8
+      },
+      {
+        "source": "generated_reviewed",
+        "rows": 108,
+        "base_groups": 108,
+        "labels": 10,
+        "concepts": 8
+      },
+      {
+        "source": "handwritten",
+        "rows": 162,
+        "base_groups": 162,
+        "labels": 10,
+        "concepts": 8
+      }
+    ],
+    "provenance_caveat": "CSV source values are labels only. build_dataset.py contains hand-authored answer templates and style augmentation; the repository does not contain primary-source evidence establishing actual classroom collection for 'handwritten' or independent human adjudication for 'generated_reviewed'. Treat these as authored/curated project examples, not verified real student responses.",
+    "taxonomy_review_template": {
+      "candidate_rows": 8,
+      "fully_defined_and_attributed_rows": 0,
+      "status_values": {
+        "pending_sme_review": 8
+      }
+    }
+  }
+}

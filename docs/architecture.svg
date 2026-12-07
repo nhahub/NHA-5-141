@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Adaptive Tutor AI system architecture</title>
+  <desc id="desc">Verified application flow for saved student attempts, teacher review, separate synthetic research, optional Gemini and Bedrock, and an undeployed AWS scaffold.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#527477"/></marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10z" fill="#176B68"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#20373b}.title{font-size:42px;font-weight:700;fill:#173e3d}.subtitle{font-size:20px;fill:#52676b}.lane{font-size:21px;font-weight:700;fill:#176b68}.label{font-size:20px;font-weight:700}.small{font-size:16px;fill:#53676b}.tiny{font-size:14px;fill:#66797c}.box{fill:#fff;stroke:#c8d8d6;stroke-width:2}.prod{fill:#edf6f3;stroke:#176b68;stroke-width:2.5}.research{fill:#f4f1f8;stroke:#75628e;stroke-width:2;stroke-dasharray:8 6}.optional{fill:#fff8ea;stroke:#b78239;stroke-width:2;stroke-dasharray:8 6}.line{stroke:#527477;stroke-width:3;fill:none;marker-end:url(#arrow)}.line-teal{stroke:#176b68;stroke-width:3.5;fill:none;marker-end:url(#arrow-teal)}.dashed{stroke:#8b7b9f;stroke-width:2.5;fill:none;stroke-dasharray:8 6;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1920" height="1200" fill="#f7f9f8"/>
+  <text x="72" y="75" class="title">Adaptive Tutor AI</text>
+  <text x="72" y="112" class="subtitle">Implemented application paths and clearly separated optional or research-only components</text>
+  <rect x="56" y="145" width="1808" height="475" rx="22" fill="#ffffff" stroke="#d5e1df" stroke-width="2"/>
+  <text x="84" y="184" class="lane">Saved student learning workflow</text>
+
+  <rect x="84" y="220" width="190" height="98" rx="14" class="prod"/>
+  <text x="179" y="259" text-anchor="middle" class="label">Student</text><text x="179" y="287" text-anchor="middle" class="small">question + answer</text>
+  <path d="M274 269H320" class="line-teal"/>
+  <rect x="324" y="220" width="210" height="98" rx="14" class="prod"/>
+  <text x="429" y="259" text-anchor="middle" class="label">Streamlit app</text><text x="429" y="287" text-anchor="middle" class="small">local dashboard</text>
+  <path d="M534 269H580" class="line-teal"/>
+  <rect x="584" y="220" width="225" height="98" rx="14" class="box"/>
+  <text x="696" y="254" text-anchor="middle" class="label">Input guard</text><text x="696" y="282" text-anchor="middle" class="small">answer-only check</text><text x="696" y="304" text-anchor="middle" class="tiny">limited OOD / uncertainty rules</text>
+  <path d="M809 269H854" class="line-teal"/>
+  <rect x="858" y="220" width="235" height="98" rx="14" class="prod"/>
+  <text x="975" y="254" text-anchor="middle" class="label">Calibrated LinearSVC</text><text x="975" y="282" text-anchor="middle" class="small">saved sklearn pipeline</text><text x="975" y="304" text-anchor="middle" class="tiny">student answer text only</text>
+  <path d="M1093 269H1138" class="line-teal"/>
+  <rect x="1142" y="220" width="235" height="98" rx="14" class="prod"/>
+  <text x="1259" y="254" text-anchor="middle" class="label">Decision layer</text><text x="1259" y="282" text-anchor="middle" class="small">threshold 0.65</text><text x="1259" y="304" text-anchor="middle" class="tiny">accept · hint · review</text>
+  <path d="M1377 269H1422" class="line-teal"/>
+  <rect x="1426" y="220" width="220" height="98" rx="14" class="prod"/>
+  <text x="1536" y="254" text-anchor="middle" class="label">Adaptive policy</text><text x="1536" y="282" text-anchor="middle" class="small">evidence + bank rules</text><text x="1536" y="304" text-anchor="middle" class="tiny">withholds uncertain evidence</text>
+  <path d="M1646 269H1688" class="line-teal"/>
+  <rect x="1692" y="220" width="142" height="98" rx="14" class="box"/>
+  <text x="1763" y="255" text-anchor="middle" class="label">Next</text><text x="1763" y="282" text-anchor="middle" class="small">activity</text><text x="1763" y="304" text-anchor="middle" class="tiny">from bank</text>
+
+  <rect x="480" y="390" width="300" height="112" rx="14" class="box"/>
+  <text x="630" y="428" text-anchor="middle" class="label">SQLite learner history</text><text x="630" y="456" text-anchor="middle" class="small">attempts + mastery evidence</text><text x="630" y="480" text-anchor="middle" class="tiny">local persistent demo data</text>
+  <rect x="820" y="390" width="300" height="112" rx="14" class="box"/>
+  <text x="970" y="428" text-anchor="middle" class="label">Question Bank</text><text x="970" y="456" text-anchor="middle" class="small">18 existing prompts · 8 concepts</text><text x="970" y="480" text-anchor="middle" class="tiny">difficulty not rated in current bank</text>
+  <path d="M1536 318V355H970V386" class="line"/>
+  <path d="M1536 355H630V386" class="line"/>
+  <path d="M780 446H816" class="line"/><path d="M1120 446H1420V330" class="line"/>
+
+  <rect x="84" y="390" width="330" height="112" rx="14" class="box"/>
+  <text x="249" y="428" text-anchor="middle" class="label">Teacher dashboard</text><text x="249" y="456" text-anchor="middle" class="small">reviews + offline metrics</text><text x="249" y="480" text-anchor="middle" class="tiny">demo; no teacher authentication</text>
+  <rect x="84" y="530" width="330" height="62" rx="12" class="box"/>
+  <text x="249" y="568" text-anchor="middle" class="label">Local teacher review queue</text>
+  <path d="M1259 318V345H414V560H418" class="line"/>
+  <path d="M249 502V526" class="line"/>
+  <path d="M249 530V510H480" class="line"/>
+
+  <rect x="56" y="645" width="1174" height="480" rx="22" fill="#ffffff" stroke="#d5e1df" stroke-width="2"/>
+  <text x="84" y="685" class="lane">Separate research and optional authoring paths</text>
+  <rect x="84" y="720" width="260" height="104" rx="14" class="research"/>
+  <text x="214" y="758" text-anchor="middle" class="label">Dataset Lab</text><text x="214" y="786" text-anchor="middle" class="small">research inspection only</text>
+  <path d="M344 772H390" class="dashed"/>
+  <rect x="394" y="720" width="330" height="104" rx="14" class="research"/>
+  <text x="559" y="758" text-anchor="middle" class="label">Synthetic v0.3 corpus</text><text x="559" y="786" text-anchor="middle" class="small">6,600 records · pending human review</text><text x="559" y="808" text-anchor="middle" class="tiny">not used for active predictions</text>
+  <path d="M724 772H770" class="dashed"/>
+  <rect x="774" y="720" width="360" height="104" rx="14" class="research"/>
+  <text x="954" y="758" text-anchor="middle" class="label">Offline benchmark artifacts</text><text x="954" y="786" text-anchor="middle" class="small">ML/DL · grouped split · unseen questions</text><text x="954" y="808" text-anchor="middle" class="tiny">research results, not classroom accuracy</text>
+
+  <rect x="84" y="868" width="260" height="104" rx="14" class="optional"/>
+  <text x="214" y="905" text-anchor="middle" class="label">Teacher authoring</text><text x="214" y="933" text-anchor="middle" class="small">optional draft request</text>
+  <path d="M344 920H390" class="dashed"/>
+  <rect x="394" y="868" width="290" height="104" rx="14" class="optional"/>
+  <text x="539" y="905" text-anchor="middle" class="label">Optional Bedrock</text><text x="539" y="933" text-anchor="middle" class="small">provider not live-verified</text>
+  <path d="M684 920H730" class="line"/>
+  <rect x="734" y="868" width="250" height="104" rx="14" class="box"/>
+  <text x="859" y="905" text-anchor="middle" class="label">Validation</text><text x="859" y="933" text-anchor="middle" class="small">deterministic + optional semantic</text>
+  <path d="M984 920H1030" class="line"/>
+  <rect x="1034" y="868" width="160" height="104" rx="14" class="box"/>
+  <text x="1114" y="905" text-anchor="middle" class="label">Pending</text><text x="1114" y="933" text-anchor="middle" class="small">teacher review</text>
+  <path d="M1114 972V1020H970" class="line"/>
+  <rect x="680" y="1002" width="290" height="72" rx="12" class="prod"/>
+  <text x="825" y="1046" text-anchor="middle" class="label">Reviewed question bank</text>
+
+  <rect x="1270" y="645" width="594" height="480" rx="22" fill="#ffffff" stroke="#d5e1df" stroke-width="2"/>
+  <text x="1298" y="685" class="lane">Optional integrations and deployment preparation</text>
+  <rect x="1298" y="720" width="250" height="118" rx="14" class="optional"/>
+  <text x="1423" y="758" text-anchor="middle" class="label">Gemini research mode</text><text x="1423" y="786" text-anchor="middle" class="small">opt-in · fallback available</text><text x="1423" y="810" text-anchor="middle" class="tiny">not saved to grades or reviews</text>
+  <rect x="1580" y="720" width="250" height="118" rx="14" class="optional"/>
+  <text x="1705" y="758" text-anchor="middle" class="label">Bedrock hints</text><text x="1705" y="786" text-anchor="middle" class="small">disabled by default</text><text x="1705" y="810" text-anchor="middle" class="tiny">basic checks, no semantic safety proof</text>
+  <rect x="1298" y="884" width="532" height="166" rx="16" fill="#f6f7f8" stroke="#9daeb0" stroke-width="2" stroke-dasharray="10 7"/>
+  <text x="1564" y="920" text-anchor="middle" class="label">AWS / SageMaker deployment scaffold</text>
+  <text x="1564" y="950" text-anchor="middle" class="small">SAM · API Gateway · Lambda · DynamoDB · optional SageMaker</text>
+  <text x="1564" y="980" text-anchor="middle" class="small">Separate from the local Streamlit workflow</text>
+  <text x="1564" y="1012" text-anchor="middle" class="tiny">Not deployed or live-validated</text>
+  <text x="72" y="1165" class="tiny">Solid outlines: active local workflow. Dashed purple: research-only. Dashed amber/gray: optional or not deployed.</text>
+</svg>

@@ -1,0 +1,24 @@
+{
+  "seed": 42,
+  "rows": 696,
+  "classes": [
+    "backprop_vs_forward",
+    "complexity_vs_generalization",
+    "conv_vs_pool",
+    "correct",
+    "k_effect_knn",
+    "learning_rate_gd",
+    "loss_vs_accuracy",
+    "margin_vs_memorization",
+    "pooling_function_confusion",
+    "regression_vs_classification"
+  ],
+  "split_unit": "base_id",
+  "input_fields": [
+    "concept",
+    "question",
+    "student_answer"
+  ],
+  "vocabulary_adapted_on": "train_only",
+  "production_model_replaced": false
+}

@@ -1,0 +1,11 @@
+label,rows,base_groups
+correct,299,108
+loss_vs_accuracy,46,18
+margin_vs_memorization,45,18
+k_effect_knn,45,18
+regression_vs_classification,45,18
+complexity_vs_generalization,44,18
+conv_vs_pool,44,18
+pooling_function_confusion,44,18
+backprop_vs_forward,43,18
+learning_rate_gd,41,18

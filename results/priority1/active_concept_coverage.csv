@@ -1,0 +1,9 @@
+concept,rows,base_groups,question_count,labels
+CNN,156,60,4,3
+Gradient Descent,73,30,2,2
+KNN,75,30,2,2
+Logistic Regression,79,30,2,2
+Neural Networks,75,30,2,2
+Overfitting,78,30,2,2
+SVM,79,30,2,2
+Training Metrics,81,30,2,2

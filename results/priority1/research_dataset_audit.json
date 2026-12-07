@@ -1,0 +1,110 @@
+{
+  "file": "research_v0_3/data/processed/responses_master.csv",
+  "rows": 6600,
+  "concepts": 4,
+  "questions": 160,
+  "labels": 12,
+  "blank_primary_label_rows": 3000,
+  "response_origin": {
+    "synthetic_procedural": 6600
+  },
+  "review_status": {
+    "pending_human_review": 6600
+  },
+  "split": {
+    "train": 4620,
+    "validation": 990,
+    "test_unseen_questions": 990
+  },
+  "question_ids_crossing_splits": 0,
+  "student_ids_crossing_splits": 0,
+  "exact_answers_crossing_splits": 0,
+  "all_synthetic": true,
+  "all_pending_review": true,
+  "used_in_active_model_data": false,
+  "existing_audit_reports": {
+    "audit_split_leakage.json": {
+      "audit": "audit_split_leakage",
+      "dataset_version": "0.3.0",
+      "status": "PASS",
+      "checked_at_utc": "2026-11-24T12:15:07.240621+00:00",
+      "checks": {
+        "question_ids_disjoint_across_splits": true,
+        "all_responses_follow_question_split": true,
+        "student_ids_disjoint_across_splits": true,
+        "response_ids_unique": true,
+        "no_cross_split_answer_duplicates": true,
+        "shared_template_families_not_split_specific": true,
+        "template_families_not_one_to_one_with_labels": true,
+        "no_target_columns_as_model_input_fields": true
+      },
+      "details": {
+        "question_id_overlap_count": 0,
+        "responses_with_question_split_mismatch": 0,
+        "student_ids_crossing_splits": 0,
+        "duplicate_response_ids": 0,
+        "cross_split_duplicate_answer_groups": 0,
+        "template_families_shared_across_splits": true,
+        "template_families_shared_across_correctness_classes": true
+      }
+    },
+    "audit_near_duplicates.json": {
+      "audit": "audit_near_duplicates",
+      "dataset_version": "0.3.0",
+      "status": "PASS",
+      "checked_at_utc": "2026-11-24T12:14:52.389946+00:00",
+      "checks": {
+        "all_cross_split_pairs_checked": true,
+        "no_pair_at_or_above_threshold": true
+      },
+      "details": {
+        "threshold_percent": 90,
+        "cross_split_pairs_checked": 10127700,
+        "near_duplicate_pairs": 0
+      }
+    },
+    "class_balance_audit.json": {
+      "audit": "audit_class_balance",
+      "dataset_version": "0.3.0",
+      "status": "PASS",
+      "checked_at_utc": "2026-11-24T12:14:17.458448+00:00",
+      "checks": {
+        "balanced_subset_2100_rows": true,
+        "five_classes_equal_420": true,
+        "balanced_ids_unique": true,
+        "balanced_train_only": true,
+        "balanced_subset_no_validation_or_test": true,
+        "master_unchanged": true
+      },
+      "details": {
+        "balanced_distribution": {
+          "correct": 420,
+          "incorrect": 420,
+          "insufficient_evidence": 420,
+          "off_topic": 420,
+          "partially_correct": 420
+        },
+        "original_train_distribution": {
+          "incorrect": 1680,
+          "partially_correct": 1680,
+          "insufficient_evidence": 420,
+          "correct": 420,
+          "off_topic": 420
+        }
+      }
+    },
+    "question_label_coverage.json": {
+      "audit": "question_label_coverage",
+      "dataset_version": "0.3.0",
+      "status": "PASS",
+      "checked_at_utc": "2026-11-17T14:38:35.294867+00:00",
+      "checks": {
+        "all_160_questions_have_all_3_concept_specific_primary_labels": true,
+        "questions_checked": 160
+      },
+      "details": {
+        "failed_questions": []
+      }
+    }
+  }
+}

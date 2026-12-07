@@ -1,6 +1,10 @@
-pandas>=2.0
-numpy>=1.24
-scikit-learn>=1.3
-rapidfuzz>=3.9
-matplotlib>=3.7
-pytest>=7.0
+pandas>=2,<3
+streamlit==1.57.0
+scikit-learn==1.8.0
+matplotlib
+joblib
+boto3        # DynamoDBReviewStore
+pytest       # tests
+moto         # tests: mocked DynamoDB
+flask        # SageMaker serving-contract tests
+waitress     # local SageMaker container entry point

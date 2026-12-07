@@ -1,0 +1,5 @@
+model,val_macro_f1,test_accuracy,test_macro_f1,unseenQ_accuracy,unseenQ_macro_f1
+LinearSVC,0.834,0.842,0.849,0.759,0.733
+LogisticRegression,0.822,0.827,0.837,0.753,0.727
+RandomForest,0.695,0.741,0.75,0.611,0.618
+DecisionTree,0.494,0.647,0.643,0.563,0.511

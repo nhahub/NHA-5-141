@@ -1,0 +1,172 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: IAM-protected Adaptive Tutor API with a bundled LinearSVC model and DynamoDB persistence.
+
+Parameters:
+  ApiStageName:
+    Type: String
+    Default: v1
+    AllowedPattern: '^[A-Za-z0-9_-]+$'
+    Description: API Gateway stage name.
+  SageMakerEndpointName:
+    Type: String
+    Default: ''
+    Description: Optional pre-existing SageMaker endpoint name. Leave blank to run the packaged model in Lambda.
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 3072
+    EphemeralStorage:
+      Size: 1024
+    Environment:
+      Variables:
+        ADAPTIVE_TUTOR_ENABLE_BEDROCK: 'false'
+        MPLCONFIGDIR: /tmp/matplotlib
+
+Resources:
+  TutorApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: !Ref ApiStageName
+      EndpointConfiguration: REGIONAL
+      Auth:
+        DefaultAuthorizer: AWS_IAM
+      MethodSettings:
+        - ResourcePath: '/*'
+          HttpMethod: '*'
+          ThrottlingBurstLimit: 10
+          ThrottlingRateLimit: 5
+
+  ReviewsTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub '${AWS::StackName}-reviews'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: review_id
+          AttributeType: S
+        - AttributeName: status
+          AttributeType: S
+        - AttributeName: created_at
+          AttributeType: S
+      KeySchema:
+        - AttributeName: review_id
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: status-created-index
+          KeySchema:
+            - AttributeName: status
+              KeyType: HASH
+            - AttributeName: created_at
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  LearnerHistoryTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub '${AWS::StackName}-learner-history'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: student_id
+          AttributeType: S
+        - AttributeName: attempt_key
+          AttributeType: S
+        - AttributeName: review_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: student_id
+          KeyType: HASH
+        - AttributeName: attempt_key
+          KeyType: RANGE
+      GlobalSecondaryIndexes:
+        - IndexName: review_id-index
+          KeySchema:
+            - AttributeName: review_id
+              KeyType: HASH
+          Projection:
+            ProjectionType: ALL
+
+  TutorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      PackageType: Image
+      ImageConfig:
+        Command:
+          - aws_lambda.app.lambda_handler
+      Environment:
+        Variables:
+          REVIEWS_TABLE: !Ref ReviewsTable
+          LEARNER_HISTORY_TABLE: !Ref LearnerHistoryTable
+          SAGEMAKER_ENDPOINT_NAME: !Ref SageMakerEndpointName
+      Policies:
+        - AWSLambdaBasicExecutionRole
+        - Statement:
+            - Sid: ReviewQueueReadWrite
+              Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:PutItem
+                - dynamodb:Scan
+                - dynamodb:UpdateItem
+                - dynamodb:Query
+              Resource:
+                - !GetAtt ReviewsTable.Arn
+                - !Sub '${ReviewsTable.Arn}/index/status-created-index'
+            - Sid: LearnerHistoryReadWrite
+              Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:PutItem
+                - dynamodb:Query
+                - dynamodb:UpdateItem
+              Resource:
+                - !GetAtt LearnerHistoryTable.Arn
+                - !Sub '${LearnerHistoryTable.Arn}/index/review_id-index'
+            - Sid: InvokeConfiguredTutorModelEndpoint
+              Effect: Allow
+              Action:
+                - sagemaker:InvokeEndpoint
+              Resource: !Sub 'arn:${AWS::Partition}:sagemaker:${AWS::Region}:${AWS::AccountId}:endpoint/${SageMakerEndpointName}'
+      Events:
+        Predict:
+          Type: Api
+          Properties:
+            RestApiId: !Ref TutorApi
+            Path: /predict
+            Method: POST
+        ListReviews:
+          Type: Api
+          Properties:
+            RestApiId: !Ref TutorApi
+            Path: /reviews
+            Method: GET
+        ResolveReview:
+          Type: Api
+          Properties:
+            RestApiId: !Ref TutorApi
+            Path: /reviews/{review_id}
+            Method: POST
+    Metadata:
+      DockerContext: ..
+      Dockerfile: aws/Dockerfile
+      DockerTag: adaptive-tutor-python311-v1
+
+Outputs:
+  ApiBaseUrl:
+    Description: API Gateway base URL; all routes require AWS_IAM SigV4 authorization.
+    Value: !Sub 'https://${TutorApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/${ApiStageName}'
+  StudentPredictInvokeArn:
+    Description: Scope a student caller role to this API method only.
+    Value: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${TutorApi}/${ApiStageName}/POST/predict'
+  TeacherReviewInvokeArn:
+    Description: Scope a teacher caller role to the review queue and resolve methods.
+    Value: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${TutorApi}/${ApiStageName}/GET/reviews'
+  TeacherResolveInvokeArn:
+    Description: Scope a teacher caller role to resolve methods only.
+    Value: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${TutorApi}/${ApiStageName}/POST/reviews/*'

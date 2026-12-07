@@ -1,0 +1,16 @@
+[theme]
+base = "light"
+primaryColor = "#176B68"
+backgroundColor = "#F7F9F8"
+secondaryBackgroundColor = "#EDF3F2"
+textColor = "#1E3034"
+font = "sans-serif"
+borderColor = "#D5E1DF"
+linkColor = "#176B68"
+greenColor = "#247A5A"
+orangeColor = "#A35C16"
+redColor = "#B23A48"
+blueColor = "#416C91"
+chartCategoricalColors = ["#176B68", "#C18A42", "#647A9B", "#9A6A88", "#6E9273", "#A66B55"]
+dataframeBorderColor = "#D5E1DF"
+dataframeHeaderBackgroundColor = "#EDF3F2"

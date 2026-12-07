@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#44546A"/></marker></defs>
+<rect width="1200" height="700" fill="#fff"/>
+<g font-size="15" fill="#44546A"><text x="30" y="34" font-weight="bold">LOCAL APPLICATION (implemented and run)</text></g>
+<g stroke="#44546A" stroke-width="2" fill="none" marker-end="url(#a)">
+<path d="M220 115H300"/><path d="M510 115H590"/><path d="M890 100H803"/><path d="M695 160V235"/><path d="M590 285H515"/><path d="M800 285H890"/><path d="M510 440H1030V334"/><path d="M220 285H297"/><path d="M220 440H297"/>
+</g>
+<g stroke="#1F3A5F" stroke-width="2" fill="#E9F0F8">
+<rect x="30" y="70" width="190" height="90" rx="10"/><rect x="300" y="70" width="210" height="90" rx="10"/><rect x="590" y="70" width="210" height="90" rx="10"/>
+<rect x="590" y="240" width="210" height="90" rx="10"/><rect x="300" y="240" width="210" height="90" rx="10"/><rect x="30" y="240" width="190" height="90" rx="10"/><rect x="300" y="400" width="210" height="80" rx="10"/><rect x="30" y="400" width="190" height="80" rx="10"/>
+</g>
+<g stroke="#12877F" stroke-width="2" fill="#E3F3F1"><rect x="890" y="55" width="280" height="90" rx="10"/><rect x="890" y="240" width="280" height="90" rx="10"/></g>
+<g font-size="16" text-anchor="middle" fill="#111">
+<text x="125" y="108" font-weight="bold">Student page</text><text x="125" y="132" font-size="13">Streamlit</text>
+<text x="405" y="102" font-weight="bold">Decision engine</text><text x="405" y="126" font-size="13">vocabulary and</text><text x="405" y="144" font-size="13">uncertainty guard</text>
+<text x="695" y="102" font-weight="bold">Calibrated LinearSVC</text><text x="695" y="126" font-size="13">answer text only</text><text x="695" y="144" font-size="13">10 classes</text>
+<text x="1030" y="88" font-weight="bold">Model artifacts</text><text x="1030" y="112" font-size="13">calibrated_model.joblib</text><text x="1030" y="132" font-size="13">threshold.json (0.65)</text>
+<text x="695" y="272" font-weight="bold">Three outcomes</text><text x="695" y="296" font-size="13">accept · hint · review</text>
+<text x="405" y="272" font-weight="bold">Local SQLite</text><text x="405" y="296" font-size="13">attempts and</text><text x="405" y="314" font-size="13">review queue</text>
+<text x="1030" y="272" font-weight="bold">Adaptive policy</text><text x="1030" y="296" font-size="13">rule-based next question</text><text x="1030" y="314" font-size="13">18-prompt question bank</text>
+<text x="125" y="272" font-weight="bold">Teacher page</text><text x="125" y="296" font-size="13">labels pending</text><text x="125" y="314" font-size="13">reviews</text>
+<text x="405" y="436" font-weight="bold">Reviewed questions</text><text x="405" y="458" font-size="13">teacher-approved only</text>
+<text x="125" y="436" font-weight="bold">Draft generator</text><text x="125" y="458" font-size="13">Bedrock, off by default</text>
+</g>
+<g fill="#FFF7EC" stroke="#C96A1B" stroke-width="2" stroke-dasharray="8 5"><rect x="30" y="540" width="360" height="130" rx="10"/><rect x="420" y="540" width="360" height="130" rx="10"/><rect x="810" y="540" width="360" height="130" rx="10"/></g>
+<g font-size="13" text-anchor="middle" fill="#111">
+<text x="210" y="572" font-size="16" font-weight="bold">Optional Gemini check</text><text x="210" y="600">default choice on the Student page</text><text x="210" y="620">falls back to LinearSVC; not saved</text><text x="210" y="646" fill="#8A4A10">no live call verified</text>
+<text x="600" y="572" font-size="16" font-weight="bold">AWS preparation</text><text x="600" y="600">API Gateway, Lambda, DynamoDB,</text><text x="600" y="620">optional SageMaker endpoint</text><text x="600" y="646" fill="#8A4A10">not deployed; app does not call it</text>
+<text x="990" y="572" font-size="16" font-weight="bold">Research only</text><text x="990" y="600">context-aware benchmarks and</text><text x="990" y="620">6,600-row synthetic corpus</text><text x="990" y="646" fill="#8A4A10">not used by the live model</text>
+</g>
+<text x="30" y="522" font-size="15" font-weight="bold" fill="#8A4A10">OUTSIDE THE VERIFIED LOCAL PATH</text>
+<text x="260" y="432" font-size="11" text-anchor="middle" fill="#44546A">approval</text><text x="259" y="274" font-size="11" text-anchor="middle" fill="#44546A">labels</text><text x="770" y="432" font-size="13" text-anchor="middle" fill="#44546A">added to the question bank</text></svg>

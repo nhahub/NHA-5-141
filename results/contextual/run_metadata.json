@@ -1,0 +1,28 @@
+{
+  "seed": 42,
+  "rows": 696,
+  "classes": [
+    "backprop_vs_forward",
+    "complexity_vs_generalization",
+    "conv_vs_pool",
+    "correct",
+    "k_effect_knn",
+    "learning_rate_gd",
+    "loss_vs_accuracy",
+    "margin_vs_memorization",
+    "pooling_function_confusion",
+    "regression_vs_classification"
+  ],
+  "train_rows": 417,
+  "validation_rows": 140,
+  "test_rows": 139,
+  "split_unit": "base_id",
+  "input_fields": [
+    "concept",
+    "question",
+    "student_answer"
+  ],
+  "selected_by": "validation_macro_f1",
+  "production_model_replaced": false,
+  "artifact_integrity_fix": "clone classifier before unseen-question refits"
+}

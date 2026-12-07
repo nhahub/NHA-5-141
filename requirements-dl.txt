@@ -1,0 +1,2 @@
+-r requirements.txt
+tensorflow   # only needed when running train_dl.py

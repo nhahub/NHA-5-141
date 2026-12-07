@@ -1,0 +1,58 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Optional SageMaker real-time endpoint for the existing Adaptive Tutor model. Endpoint creation is billable.
+
+Parameters:
+  EndpointName:
+    Type: String
+    MinLength: 1
+    MaxLength: 63
+    AllowedPattern: '^[A-Za-z0-9](-*[A-Za-z0-9])*$'
+  ImageUri:
+    Type: String
+    Description: URI of the custom SageMaker inference image pushed to ECR.
+  ModelDataUrl:
+    Type: String
+    Description: Regional S3 URI for sagemaker/build/model.tar.gz.
+  SageMakerExecutionRoleArn:
+    Type: String
+    Description: Existing SageMaker execution role with ECR pull and read-only access to this model object.
+  InstanceType:
+    Type: String
+    Default: ml.m5.large
+  InitialInstanceCount:
+    Type: Number
+    Default: 1
+    MinValue: 1
+
+Resources:
+  TutorModel:
+    Type: AWS::SageMaker::Model
+    Properties:
+      ExecutionRoleArn: !Ref SageMakerExecutionRoleArn
+      EnableNetworkIsolation: true
+      PrimaryContainer:
+        Image: !Ref ImageUri
+        Mode: SingleModel
+        ModelDataUrl: !Ref ModelDataUrl
+
+  TutorEndpointConfig:
+    Type: AWS::SageMaker::EndpointConfig
+    Properties:
+      ProductionVariants:
+        - ModelName: !GetAtt TutorModel.ModelName
+          VariantName: primary
+          InitialInstanceCount: !Ref InitialInstanceCount
+          InstanceType: !Ref InstanceType
+          InitialVariantWeight: 1.0
+
+  TutorEndpoint:
+    Type: AWS::SageMaker::Endpoint
+    Properties:
+      EndpointName: !Ref EndpointName
+      EndpointConfigName: !GetAtt TutorEndpointConfig.EndpointConfigName
+
+Outputs:
+  EndpointName:
+    Value: !Ref TutorEndpoint
+  EndpointArn:
+    Value: !GetAtt TutorEndpoint.EndpointArn

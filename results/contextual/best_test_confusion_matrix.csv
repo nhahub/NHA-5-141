@@ -1,0 +1,11 @@
+,backprop_vs_forward,complexity_vs_generalization,conv_vs_pool,correct,k_effect_knn,learning_rate_gd,loss_vs_accuracy,margin_vs_memorization,pooling_function_confusion,regression_vs_classification
+backprop_vs_forward,8,0,0,0,0,0,0,0,0,0
+complexity_vs_generalization,0,9,0,0,0,0,0,0,0,0
+conv_vs_pool,0,0,9,0,0,0,0,0,0,0
+correct,4,8,9,21,0,1,4,0,4,9
+k_effect_knn,0,0,0,0,9,0,0,0,0,0
+learning_rate_gd,0,0,0,1,0,8,0,0,0,0
+loss_vs_accuracy,0,0,0,0,0,0,9,0,0,0
+margin_vs_memorization,0,0,0,0,0,0,0,9,0,0
+pooling_function_confusion,0,0,0,0,0,0,0,0,8,0
+regression_vs_classification,0,0,0,0,0,0,0,0,0,9

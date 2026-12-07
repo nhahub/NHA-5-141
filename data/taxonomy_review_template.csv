@@ -1,0 +1,9 @@
+concept_id,concept_name,proposed_misconception_id,misconception_name,definition,correct_understanding,positive_examples,negative_examples,borderline_cases,boundary_rules,confusable_categories,evidence_requirements,remediation_reference,source,reviewer,reviewed_at,review_status
+CNN_02,Convolutional Neural Networks,,,,,,,,,,,,,,,pending_sme_review
+GD_02,Gradient Descent,,,,,,,,,,,,,,,pending_sme_review
+KNN_02,K-Nearest Neighbors,,,,,,,,,,,,,,,pending_sme_review
+SVM_02,Support Vector Machines,,,,,,,,,,,,,,,pending_sme_review
+NN_02,Neural Networks,,,,,,,,,,,,,,,pending_sme_review
+ML_02,Model Evaluation,,,,,,,,,,,,,,,pending_sme_review
+REG_02,Regression and Classification,,,,,,,,,,,,,,,pending_sme_review
+DATA_02,Data Preprocessing,,,,,,,,,,,,,,,pending_sme_review

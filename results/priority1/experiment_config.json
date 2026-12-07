@@ -1,0 +1,44 @@
+{
+  "seed": 42,
+  "dataset": "data\\misconceptions.csv",
+  "rows": 696,
+  "classes": [
+    "backprop_vs_forward",
+    "complexity_vs_generalization",
+    "conv_vs_pool",
+    "correct",
+    "k_effect_knn",
+    "learning_rate_gd",
+    "loss_vs_accuracy",
+    "margin_vs_memorization",
+    "pooling_function_confusion",
+    "regression_vs_classification"
+  ],
+  "train_rows": 417,
+  "validation_rows": 140,
+  "test_rows": 139,
+  "split_unit": "base_id",
+  "fold_indices": "StratifiedGroupKFold(5)",
+  "selection_metric": "validation_macro_f1",
+  "test_used_for_selection": false,
+  "features": [
+    "answer_only",
+    "question_answer",
+    "concept_answer",
+    "question_concept_answer"
+  ],
+  "elapsed_total_seconds": 237.97152630001074,
+  "selected_candidate": {
+    "model": "LogisticRegression",
+    "features": "answer_only",
+    "validation_macro_f1": 0.8529034037857567,
+    "artifact_type": "sklearn_pipeline"
+  },
+  "unseen_question_exact_answer_overlap": 0,
+  "bootstrap": {
+    "resamples": 1000,
+    "unit": "base_id",
+    "interval": "percentile 95% paired macro-F1 difference"
+  },
+  "production_model_replaced": false
+}

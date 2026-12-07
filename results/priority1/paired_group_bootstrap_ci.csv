@@ -1,0 +1,17 @@
+comparison,metric,observed_delta,ci_2_5,ci_97_5,bootstrap_resamples,resampling_unit
+LinearSVC:question_answer-answer_only,test_macro_f1_delta,0.036437845857391515,-0.09729405255242635,0.1790402914566408,1000,base_id
+LinearSVC:concept_answer-answer_only,test_macro_f1_delta,0.09495999550919465,-0.034400924210455874,0.23171183677613566,1000,base_id
+LinearSVC:question_concept_answer-answer_only,test_macro_f1_delta,0.036437845857391515,-0.10765225328941332,0.18566852297894565,1000,base_id
+LogisticRegression:question_answer-answer_only,test_macro_f1_delta,0.051397924699849606,-0.08816490309427778,0.17885164375858828,1000,base_id
+LogisticRegression:concept_answer-answer_only,test_macro_f1_delta,0.1256469270323759,0.0071251960513559155,0.25612597887827765,1000,base_id
+LogisticRegression:question_concept_answer-answer_only,test_macro_f1_delta,0.051397924699849606,-0.0966997512217835,0.20181047144790876,1000,base_id
+RandomForest:question_answer-answer_only,test_macro_f1_delta,0.19706678125795785,0.0540424714240105,0.3442583491588375,1000,base_id
+RandomForest:concept_answer-answer_only,test_macro_f1_delta,0.15570016939582176,0.02835958179358025,0.25812412306812077,1000,base_id
+RandomForest:question_concept_answer-answer_only,test_macro_f1_delta,0.19044473883866186,0.03708669270874769,0.32540134457312886,1000,base_id
+CNN:question_answer-answer_only,test_macro_f1_delta,-0.02296798618503504,-0.13142876224400724,0.1283554757517718,1000,base_id
+CNN:concept_answer-answer_only,test_macro_f1_delta,0.039753824122297665,-0.08018766298169747,0.20816263053009804,1000,base_id
+CNN:question_concept_answer-answer_only,test_macro_f1_delta,-0.01934049467135457,-0.1477775431472139,0.10928458833242605,1000,base_id
+BiLSTM:question_answer-answer_only,test_macro_f1_delta,0.15999319978267357,0.0011472839509201612,0.31314422286105176,1000,base_id
+BiLSTM:concept_answer-answer_only,test_macro_f1_delta,0.12167312443318634,-0.014356816561644475,0.2737170942467194,1000,base_id
+BiLSTM:question_concept_answer-answer_only,test_macro_f1_delta,0.13297391329960273,-0.017029612981976958,0.272658445247424,1000,base_id
+validation_selected:LogisticRegression+answer_only-LinearSVC_answer_only,test_macro_f1_delta,-0.028991528655009646,-0.09311841969368242,0.025036862607664266,1000,base_id

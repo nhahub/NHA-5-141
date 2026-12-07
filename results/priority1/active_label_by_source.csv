@@ -1,0 +1,11 @@
+label,augmented,generated_reviewed,handwritten
+backprop_vs_forward,25,8,10
+complexity_vs_generalization,26,8,10
+conv_vs_pool,26,8,10
+correct,191,36,72
+k_effect_knn,27,8,10
+learning_rate_gd,23,8,10
+loss_vs_accuracy,28,8,10
+margin_vs_memorization,27,8,10
+pooling_function_confusion,26,8,10
+regression_vs_classification,27,8,10

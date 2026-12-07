@@ -1,0 +1,11 @@
+,baseline_test
+false_positive,0.25
+false_negative,0.0379746835443038
+wrong_type,0.05063291139240506
+review_rate,0.0
+coverage,1.0
+auto_error_rate,0.15827338129496402
+macro_f1_auto_all10,0.8493620414673047
+macro_f1_strict_all10,0.8493620414673047
+classes_with_zero_auto,0.0
+accuracy,0.841726618705036
